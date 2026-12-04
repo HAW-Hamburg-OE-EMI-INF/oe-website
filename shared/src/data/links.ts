@@ -102,14 +102,14 @@ export const linksByPage: Record<StudiengangPageId, LinkCollectionEntry[]> = {
     },
     {
       label: "HAW-Hamburg Webseite: Informationen zum Studiengang (ECS)",
-      href: "https://www.haw-hamburg.de/bachelor-elektrotechnik-und-informationstechnik-studierende/",
+      href: "https://www.haw-hamburg.de/bachelor-european-computer-science-studierende/",
     },
     ...infCommon,
   ],
   wi: [
     {
       label: "HAW-Hamburg Webseite: Informationen zum Studiengang",
-      href: "https://www.haw-hamburg.de/bachelor-european-computer-science-studierende/",
+      href: "https://www.haw-hamburg.de/bachelor-wirtschaftsinformatik-studierende/",
     },
     ...infCommon,
   ],
