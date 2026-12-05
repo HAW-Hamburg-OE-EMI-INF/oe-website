@@ -10,7 +10,7 @@ export interface Props {
 const { day, isFirst = false, isLast = false } = Astro.props as Props;
 ---
 
-<div class="flex w-[calc(100vw-4.5rem)] max-w-60 shrink-0 snap-start flex-col lg:w-auto lg:max-w-none lg:min-w-0 lg:flex-1 lg:shrink">
+<div class="flex min-w-0 snap-start flex-col">
   <div class="flex flex-1 flex-col overflow-hidden rounded-xl border border-slate-200 bg-slate-50 shadow-xs transition-shadow duration-200 hover:shadow-sm">
     <div class="bg-primary-700 px-3 py-2.5 text-center text-white">
       <h3 class="text-base font-bold tracking-wide sm:text-lg">{day.weekday}</h3>

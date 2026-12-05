@@ -51,7 +51,9 @@ const roadmapEntries: RoadmapPickerEntry[] = roadmapStudiengangPageIds.map((id) 
     <>
       <OeInfoCard data={oeInfoCardDataByFaculty[faculty.id]} />
 
-      <RoadmapPicker entries={roadmapEntries} />
+      <div class="page-content-wide">
+        <RoadmapPicker entries={roadmapEntries} />
+      </div>
     </>
   )}
   <SponsorCard />

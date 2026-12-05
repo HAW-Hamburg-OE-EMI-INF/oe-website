@@ -25,6 +25,17 @@
   --color-text-main: #1e293b;
 }
 
+@layer components {
+  .page-content > * {
+    max-width: 53rem;
+    margin-inline: auto;
+  }
+
+  .page-content > .page-content-wide {
+    max-width: none;
+  }
+}
+
 @layer base {
   html {
     font-family: var(--font-sans);

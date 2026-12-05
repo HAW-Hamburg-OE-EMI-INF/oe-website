@@ -1,4 +1,5 @@
 ---
+import ArrowRightIcon from "../../assets/icons/arrow-right.svg";
 import type { RoadmapData } from "../../types/types";
 import OeLogo from "../ui/oe-logo.astro";
 import RoadmapDayTile from "./roadmap-day-tile.astro";
@@ -23,13 +24,50 @@ const { metadata, days } = data;
   </div>
 </div>
 
-<div class="-mx-6 flex snap-x snap-mandatory scroll-pl-6 gap-3 overflow-x-auto scroll-smooth px-6 pb-2 sm:-mx-8 sm:scroll-pl-8 sm:gap-4 sm:px-8 lg:mx-0 lg:scroll-pl-0 lg:overflow-x-visible lg:px-0 lg:pb-0">
-  {days.map((day, index) => (
-    <RoadmapDayTile day={day} isFirst={index === 0} isLast={index === days.length - 1} />
-  ))}
+<div class="relative" data-roadmap-scroller>
+  {/*
+   * Day tiles are at least 15rem wide (85% on very small screens so the next day
+   * peeks in). If all days fit next to each other they share the remaining width,
+   * otherwise the row scrolls horizontally – a tile never shrinks below its
+   * scrolling width.
+   */}
+  <div
+    class="-mx-6 grid snap-x snap-mandatory scroll-pl-6 auto-cols-[minmax(min(85%,15rem),1fr)] grid-flow-col gap-3 overflow-x-auto scroll-smooth px-6 pb-2 sm:-mx-8 sm:scroll-pl-8 sm:gap-4 sm:px-8"
+    data-roadmap-days
+  >
+    {days.map((day, index) => (
+      <RoadmapDayTile day={day} isFirst={index === 0} isLast={index === days.length - 1} />
+    ))}
+  </div>
+
+  {/*
+   * Arrow buttons for mouse users, who cannot scroll the row with a regular
+   * mouse wheel. Revealed by `roadmap-scroll.ts` only while the row can be
+   * scrolled in that direction; not shown on touch devices (swiping works there).
+   */}
+  <button
+    aria-label="Vorherige Tage anzeigen"
+    class="text-primary-700 hover:bg-primary-50 hover:border-primary-300 absolute top-[calc(50%-2.5rem)] left-0 z-20 inline-flex h-10 w-10 -translate-x-1/2 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-slate-200 bg-white shadow-md transition-colors duration-200 pointer-coarse:hidden"
+    data-roadmap-scroll="prev"
+    hidden
+    type="button"
+  >
+    <ArrowRightIcon class="h-5 w-5 rotate-180" />
+  </button>
+  <button
+    aria-label="Nächste Tage anzeigen"
+    class="text-primary-700 hover:bg-primary-50 hover:border-primary-300 absolute top-[calc(50%-2.5rem)] right-0 z-20 inline-flex h-10 w-10 translate-x-1/2 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-slate-200 bg-white shadow-md transition-colors duration-200 pointer-coarse:hidden"
+    data-roadmap-scroll="next"
+    hidden
+    type="button"
+  >
+    <ArrowRightIcon class="h-5 w-5" />
+  </button>
 </div>
 
 <div class="mt-5 flex items-center justify-center gap-2 border-t border-slate-100 pt-4 text-slate-700">
   <OeLogo class="h-6 w-6 shrink-0" />
   <span class="text-xs font-bold tracking-tight sm:text-sm">Orientierungseinheit</span>
 </div>
+
+<script src="./roadmap-scroll.ts"></script>
