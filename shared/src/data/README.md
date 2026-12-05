@@ -103,7 +103,7 @@ Hier stehen die allgemeinen Eckdaten der OE-Woche, die auf der Startseite der je
   - `date`: Datum der Startveranstaltung.
   - `building`: Vollständiger Gebäudename / Adresse (z. B. `"Berliner Tor 21"`).
   - `buildingShort`: Kürzel in Klammern dahinter (z. B. `"BT21"`).
-  - `room`: Raumangabe mit Artikel, da sie direkt in den Satz `in <room> des <building>` eingesetzt wird (z. B. `"der Aula"` → _„in der Aula des Berliner Tor 21 (BT21)“_). Wenn kein Raum genannt werden soll, einfach leer lassen (`""`).
+  - `room`: Raumangabe ohne Artikel, sie wird im Faktenblock „Treffpunkt“ vor das Gebäude gesetzt (z. B. `"Aula"` → _„Aula, Berliner Tor 21 (BT21)“_). Wenn kein Raum genannt werden soll, einfach leer lassen (`""`).
   - `mapsUrl`: Google-Maps-Link zum Gebäude.
 - **`oeInfoCardDataEMI` und `oeInfoCardDataINF`**: Fakultätsspezifische Angaben:
   - `time`: Startuhrzeit der Startveranstaltung für EMI bzw. INF (z. B. `"9:30 Uhr"`).
@@ -129,6 +129,8 @@ Hier wird der gesamte Ablaufplan der OE-Woche gepflegt. Die Daten sind in einen 
     - `items`: Stichpunkte zu den Programmpunkten des Tages.
 
 > **Wichtige Hinweise zur Roadmap:**
+>
+> - **Auswahl auf der Startseite:** Auf der Startseite wird immer nur eine Roadmap angezeigt, die über eine Studiengang-Auswahl gewechselt wird. Welche Studiengänge dort in welcher Reihenfolge auswählbar sind (der erste ist vorausgewählt), legt das Array `roadmapStudiengangPageIds` in `emi/src/pages/index.astro` bzw. `inf/src/pages/index.astro` fest.
 >
 > - **Eigene Tagespläne statt `demoDayData`:** `demoDayData` ist eine Beispielvorlage. Sobald ein Studiengang einen eigenen Plan hat, kannst du für ihn direkt eine eigene Tagesliste eintragen (oder wie `demoDayData` darüber anlegen und bei `days:` zuweisen).
 > - **Master Informatik (`m-inf`):** Für `m-inf` wird auf der Detailseite bewusst keine Roadmap angezeigt, daher gibt es hier keinen Eintrag für `m-inf`.

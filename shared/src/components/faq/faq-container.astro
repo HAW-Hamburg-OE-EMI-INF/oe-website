@@ -1,19 +1,9 @@
 ---
+import { extractFaqCategories } from "../../util/faq.util";
 import Card from "../card/card.astro";
 import Badge from "../ui/badge.astro";
 
-const content = await Astro.slots.render("default");
-
-const sectionParts = content.split("<section");
-const categories = sectionParts
-  .filter((part) => part.includes('data-category-id="'))
-  .map((part) => {
-    const id = part.split('data-category-id="')[1]?.split('"')[0] ?? "";
-    const rawTitle = part.split('data-category-title="')[1]?.split('"')[0] ?? "";
-    const title = rawTitle.replaceAll("&amp;", "&");
-    const countStr = part.split('data-category-count="')[1]?.split('"')[0] ?? "0";
-    return { id, title, count: Number.parseInt(countStr, 10) || 0 };
-  });
+const categories = extractFaqCategories(await Astro.slots.render("default"));
 ---
 
 {categories.length > 0 && (

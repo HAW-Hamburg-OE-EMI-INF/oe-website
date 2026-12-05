@@ -1,0 +1,85 @@
+---
+import type { RoadmapPickerEntry } from "../../types/types";
+import Card from "../card/card.astro";
+import RoadmapContent from "./roadmap-content.astro";
+
+export interface Props {
+  entries: RoadmapPickerEntry[];
+}
+
+const { entries } = Astro.props as Props;
+
+const MAX_ENTRIES = 10;
+
+if (entries.length > MAX_ENTRIES) {
+  throw new Error(
+    `RoadmapPicker supports at most ${MAX_ENTRIES} entries. Add more rules to its <style> block to raise the limit.`,
+  );
+}
+
+const showPicker = entries.length > 1;
+---
+
+<Card ariaLabel="Roadmap" as="section" variant="white">
+  <div class="roadmap-picker">
+    {showPicker && (
+      <fieldset class="mb-6 border-b border-slate-100 pb-6">
+        <legend class="text-primary-700 mb-3 text-xs font-semibold tracking-wider uppercase">
+          Studiengang auswählen
+        </legend>
+        <div class="grid grid-cols-1 gap-2 sm:grid-cols-2">
+          {entries.map((entry, index) => (
+            <label class="roadmap-picker-option group has-checked:border-primary-600 has-checked:bg-primary-50 hover:border-primary-300 has-focus-visible:outline-primary-600 flex min-w-0 cursor-pointer items-center gap-3 rounded-xl border border-slate-200/80 bg-slate-50 p-2.5 transition-colors duration-200 has-focus-visible:outline-2 has-focus-visible:outline-offset-2">
+              <input
+                checked={index === 0}
+                class="sr-only"
+                name="roadmap-studiengang"
+                type="radio"
+                value={entry.id}
+              />
+              <span class="bg-primary-50 border-primary-200/80 text-primary-700 group-has-checked:bg-primary-700 group-has-checked:border-primary-700 inline-flex h-9 min-w-12 shrink-0 items-center justify-center rounded-lg border px-2 font-mono text-xs font-bold transition-colors duration-200 group-has-checked:text-white">
+                {entry.short}
+              </span>
+              <span class="group-has-checked:text-primary-800 min-w-0 text-sm leading-snug font-semibold wrap-break-word text-slate-800">
+                {entry.name}
+              </span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
+    )}
+
+    <div>
+      {entries.map((entry) => (
+        <div class="roadmap-picker-panel">
+          <RoadmapContent data={entry.roadmap} />
+        </div>
+      ))}
+    </div>
+  </div>
+</Card>
+
+<style>
+  .roadmap-picker:has(.roadmap-picker-option:nth-child(1) input:checked)
+    .roadmap-picker-panel:not(:nth-child(1)),
+  .roadmap-picker:has(.roadmap-picker-option:nth-child(2) input:checked)
+    .roadmap-picker-panel:not(:nth-child(2)),
+  .roadmap-picker:has(.roadmap-picker-option:nth-child(3) input:checked)
+    .roadmap-picker-panel:not(:nth-child(3)),
+  .roadmap-picker:has(.roadmap-picker-option:nth-child(4) input:checked)
+    .roadmap-picker-panel:not(:nth-child(4)),
+  .roadmap-picker:has(.roadmap-picker-option:nth-child(5) input:checked)
+    .roadmap-picker-panel:not(:nth-child(5)),
+  .roadmap-picker:has(.roadmap-picker-option:nth-child(6) input:checked)
+    .roadmap-picker-panel:not(:nth-child(6)),
+  .roadmap-picker:has(.roadmap-picker-option:nth-child(7) input:checked)
+    .roadmap-picker-panel:not(:nth-child(7)),
+  .roadmap-picker:has(.roadmap-picker-option:nth-child(8) input:checked)
+    .roadmap-picker-panel:not(:nth-child(8)),
+  .roadmap-picker:has(.roadmap-picker-option:nth-child(9) input:checked)
+    .roadmap-picker-panel:not(:nth-child(9)),
+  .roadmap-picker:has(.roadmap-picker-option:nth-child(10) input:checked)
+    .roadmap-picker-panel:not(:nth-child(10)) {
+    display: none;
+  }
+</style>

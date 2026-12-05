@@ -1,7 +1,7 @@
 ---
 import Card from "../components/card/card.astro";
 import Hero from "../components/hero/hero.astro";
-import RoadmapCard from "../components/roadmap/roadmap-card.astro";
+import RoadmapContent from "../components/roadmap/roadmap-content.astro";
 import Badge from "../components/ui/badge.astro";
 import Link from "../components/ui/link.astro";
 import { linksByPage } from "../data/links";
@@ -55,21 +55,25 @@ const roadmapData =
     </p>
   </Card>
 
-  {!isMaintenance && roadmapData && <RoadmapCard data={roadmapData} />}
+  {!isMaintenance && roadmapData && (
+    <Card variant="white">
+      <RoadmapContent data={roadmapData} />
+    </Card>
+  )}
 
   <Card heading="Linksammlung" variant="white">
     <ul class="list-disc space-y-3 pl-5">
       {links.map((link) => (
         <li class="leading-relaxed">
           <div>
-            <Link class="inline-block" external href={link.href} variant="inline">
+            <Link external href={link.href} variant="inline">
               {link.label}
             </Link>{" "}
             {link.teamsCode && (
               <Badge variant="mono">Teams&#x2011;Code:&nbsp;{link.teamsCode}</Badge>
             )}
           </div>
-          {link.note && <span class="mt-0.5 text-sm text-slate-600">{link.note}</span>}
+          {link.note && <span class="mt-0.5 block text-sm text-slate-600">{link.note}</span>}
         </li>
       ))}
     </ul>

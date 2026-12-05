@@ -16,7 +16,7 @@ const commonStartEventData: Omit<OeStartEvent, "time"> = {
   date: "05.10.2026",
   building: "Berliner Tor 21",
   buildingShort: "BT21",
-  room: "der Aula",
+  room: "Aula",
   mapsUrl: "https://maps.app.goo.gl/aEXW4oQkYzA13sATA",
 };
 

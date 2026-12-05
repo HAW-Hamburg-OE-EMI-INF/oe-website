@@ -22,19 +22,12 @@
 
 :root {
   --color-bg-page: #f8fafc;
-  --color-bg-card: #ffffff;
-  --color-bg-elevated: #ffffff;
   --color-text-main: #1e293b;
-  --color-text-secondary: #475569;
-  --color-text-muted: #64748b;
-  --color-border: #e2e8f0;
-  --color-border-subtle: #f1f5f9;
 }
 
 @layer base {
   html {
     font-family: var(--font-sans);
-    scroll-behavior: smooth;
     background-color: var(--color-bg-page);
     color: var(--color-text-main);
   }
@@ -44,9 +37,34 @@
     display: flex;
     flex-direction: column;
     margin: 0;
-    transition:
-      background-color 0.2s ease,
-      color 0.2s ease;
+  }
+
+  /* Uniform, clearly visible keyboard focus indicator for all interactive elements */
+  :focus-visible {
+    outline: 2px solid var(--color-primary-600);
+    outline-offset: 2px;
+  }
+
+  /* `main` only receives focus programmatically via the skip link */
+  main:focus {
+    outline: none;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+    }
   }
 
   a {

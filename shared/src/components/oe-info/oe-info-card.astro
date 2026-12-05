@@ -2,7 +2,7 @@
 import type { OeInfoCardData } from "../../types/types";
 import Card from "../card/card.astro";
 import Link from "../ui/link.astro";
-import OeStartveranstaltung from "./oe-startveranstaltung.astro";
+import OeFacts from "./oe-facts.astro";
 import OeStudiengaengeList from "./oe-studiengaenge-list.astro";
 
 export interface Props {
@@ -11,23 +11,17 @@ export interface Props {
 
 const { data } = Astro.props as Props;
 
-const { studiengaenge, startDate, endDate, startEvent, faculty } = data;
+const { studiengaenge, faculty } = data;
 ---
 
 <Card class="text-center" variant="white">
   <div class="mx-auto max-w-3xl space-y-4 text-center">
-    <h3 class="text-primary-700 text-lg leading-relaxed font-semibold sm:text-xl">
-      Die Orientierungseinheit der Studiengänge{" "}
-      <OeStudiengaengeList studiengaenge={studiengaenge} /> findet vom{" "}
-      <strong class="text-primary-800 font-bold">
-        {startDate} bis zum {endDate}
-      </strong>{" "}
-      statt.
-    </h3>
-
-    <p class="text-base leading-relaxed font-medium text-slate-800 sm:text-lg">
-      <OeStartveranstaltung startEvent={startEvent} />
+    <p class="text-primary-700 text-lg leading-relaxed font-semibold sm:text-xl">
+      Hier findet ihr alle Infos zur Orientierungseinheit der Studiengänge{" "}
+      <OeStudiengaengeList studiengaenge={studiengaenge} />.
     </p>
+
+    <OeFacts data={data} />
 
     <p class="text-base leading-relaxed text-slate-600 sm:text-lg">
       Während der Orientierungswoche werden wir euch mit allen Infos rund ums Studium versorgen und
@@ -36,23 +30,23 @@ const { studiengaenge, startDate, endDate, startEvent, faculty } = data;
     </p>
 
     <p class="text-base leading-relaxed text-slate-600 sm:text-lg">
-      Falls du vorab schon Fragen hast schau auf unsere{" "}
+      Falls ihr vorab schon Fragen habt, schaut auf unsere{" "}
       <Link href="/faq" variant="inline">
         FAQ-Seite
       </Link>{" "}
-      oder schreib uns eine Mail an:{" "}
+      oder schreibt uns eine Mail an:{" "}
       <Link href={`mailto:${faculty.contactEmail}`} variant="inline">
         {faculty.contactEmail}
       </Link>
     </p>
 
     <p class="text-base leading-relaxed text-slate-600 sm:text-lg">
-      Eine kleine Linksammlung und erste Informationen für die jeweiligen Studiengänge kannst du
+      Eine kleine Linksammlung und erste Informationen für die jeweiligen Studiengänge findet ihr
       außerdem unter{" "}
       <Link href="/studiengang" variant="inline">
         Studiengänge
-      </Link>{" "}
-      finden.
+      </Link>
+      .
     </p>
 
     <p class="text-primary-700 text-base font-semibold sm:text-lg">Wir freuen uns auf euch :)</p>

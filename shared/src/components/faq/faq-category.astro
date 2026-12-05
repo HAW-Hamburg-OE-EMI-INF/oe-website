@@ -1,4 +1,9 @@
 ---
+import {
+  FAQ_CATEGORY_ATTRIBUTE,
+  countFaqQuestions,
+  serializeFaqCategory,
+} from "../../util/faq.util";
 import SectionHeader from "../ui/section-header.astro";
 
 interface Props {
@@ -9,17 +14,19 @@ interface Props {
 
 const { title, description, type: categoryId } = Astro.props as Props;
 
-const content = await Astro.slots.render("default");
-const questionCount = Math.max(0, content.split("data-faq-item").length - 1);
+const questionCount = countFaqQuestions(await Astro.slots.render("default"));
+
+// Read by `faq-container.astro` to build the topic overview.
+const categoryAttributes = {
+  [FAQ_CATEGORY_ATTRIBUTE]: serializeFaqCategory({
+    id: categoryId,
+    title,
+    count: questionCount,
+  }),
+};
 ---
 
-<section
-  class="scroll-mt-20 space-y-4"
-  data-category-count={questionCount}
-  data-category-id={categoryId}
-  data-category-title={title}
-  id={categoryId}
->
+<section class="scroll-mt-20 space-y-4" id={categoryId} {...categoryAttributes}>
   <SectionHeader
     badge={`${questionCount}\u00A0${questionCount === 1 ? "Frage" : "Fragen"}`}
     description={description}

@@ -18,6 +18,12 @@ const variantClasses: Record<LinkVariant, string> = {
   subtle: "hover:text-primary-700",
   unstyled: "",
 };
+
+// The formatter puts the link text on its own line, which would otherwise render
+// (and underline) a trailing space inside the anchor. The slot is therefore rendered
+// to a string and trimmed. This is safe for `set:html`: the string is produced by
+// Astro's own (escaping) slot renderer, not by user input.
+const content = (await Astro.slots.render("default")).trim();
 ---
 
 <a
@@ -26,5 +32,6 @@ const variantClasses: Record<LinkVariant, string> = {
   rel={isExternal ? "noopener noreferrer" : undefined}
   target={isExternal ? "_blank" : undefined}
 >
-  <slot />
+  {/* eslint-disable-next-line astro/no-set-html-directive -- see comment above */}
+  <Fragment set:html={content} />
 </a>

@@ -1,16 +1,20 @@
 ---
 import ChevronDownIcon from "../../assets/icons/chevron-down.svg";
+import { FAQ_QUESTION_ATTRIBUTE } from "../../util/faq.util";
 
 interface Props {
   question: string;
 }
 
 const { question } = Astro.props as Props;
+
+// Marks the element so `faq-category.astro` can count its questions.
+const questionAttributes = { [FAQ_QUESTION_ATTRIBUTE]: true };
 ---
 
 <details
   class="group open:border-primary-200 rounded-xl border border-slate-200/90 bg-white transition-all duration-150 open:shadow-xs"
-  data-faq-item
+  {...questionAttributes}
 >
   <summary class="flex cursor-pointer items-center justify-between gap-4 rounded-xl px-5 py-4 font-semibold text-slate-900 select-none hover:bg-slate-50/70">
     <span class="text-sm sm:text-base">{question}</span>

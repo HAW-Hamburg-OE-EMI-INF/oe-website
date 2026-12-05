@@ -7,24 +7,34 @@ interface Props {
   name: string;
   faculty: FacultyEntry;
   description?: string;
+  /** Excludes the page from search engine indexing (e.g. for the 404 page). */
+  noindex?: boolean;
 }
 
-const { name, faculty, description } = Astro.props;
+const { name, faculty, description, noindex = false } = Astro.props;
 ---
 
 <!doctype html>
-<html class="scroll-smooth" lang="de">
+<html lang="de">
   <head>
     <meta charset="UTF-8" />
     <meta content="width=device-width, initial-scale=1.0" name="viewport" />
     <title>{name} - Orientierungseinheit {faculty.short}</title>
     {description && <meta content={description} name="description" />}
+    {noindex && <meta content="noindex" name="robots" />}
     <link href="/favicon.ico" rel="icon" type="image/x-icon" />
   </head>
   <body class="selection:bg-primary-200 selection:text-primary-900 flex min-h-screen flex-col bg-slate-50 text-slate-800 antialiased">
+    <a
+      class="text-primary-700 sr-only z-50 rounded-md bg-white px-4 py-2 font-semibold shadow-md focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
+      href="#main"
+    >
+      Zum Inhalt springen
+    </a>
+
     <Header faculty={faculty} />
 
-    <main class="flex flex-1 flex-col">
+    <main class="flex flex-1 scroll-mt-16 flex-col" id="main" tabindex="-1">
       <slot name="hero" />
 
       <div class="mx-auto w-full max-w-4xl space-y-8 px-4 py-8 sm:px-6">

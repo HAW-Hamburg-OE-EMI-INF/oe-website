@@ -19,13 +19,13 @@ Monorepo (npm workspaces, Node `>=22.23.4`, ESM) for the HAW Hamburg orientation
 ### `shared/src/` Subfolders
 
 - `assets/`: Images, SVG icons, and logos imported by components.
-- `components/`: Reusable Astro UI and feature components grouped by domain (`header`, `footer`, `hero`, `roadmap`, `faq`, `oe-info`, `studiengang`, `sponsor`, `card`, `wartungsarbeiten`, `ui`).
+- `components/`: Reusable Astro UI and feature components grouped by domain (`header`, `footer`, `hero`, `roadmap`, `faq`, `oe-info`, `studiengang`, `sponsor`, `card`, `wartungsarbeiten`, `ui`). Use `ui/oe-logo.astro` for the OE logo (referenced as a file, not inlined) and `ui/link.astro` for links.
 - `data/`: Static domain data and content (faculties, study programs, roadmap, FAQ content, links, general info, tutor names). See [`shared/src/data/README.md`](./shared/src/data/README.md) for the content editing guide (`EDIT AREA` markers, `StudiengangId` vs. `StudiengangPageId`, and per-file documentation) — keep it in sync when changing data structures or files.
 - `layouts/`: Base page layout (`Layout.astro`).
-- `pages/`: Shared full-page Astro templates (`HomePage`, `FaqPage`, `StudiengaengePage`, `StudiengangDetailPage`, `ImpressumPage`, `DatenschutzPage`) invoked by the thin route files in `emi/` and `inf/`.
+- `pages/`: Shared full-page Astro templates (`HomePage`, `FaqPage`, `StudiengaengePage`, `StudiengangDetailPage`, `ImpressumPage`, `DatenschutzPage`, `NotFoundPage`) invoked by the thin route files in `emi/` and `inf/`.
 - `styles/`: Shared Tailwind CSS v4 base stylesheet (`global.css`) and section-specific stylesheets (`faq.css`, `legal.css`, `prose.css`).
 - `types/`: Shared TypeScript interfaces and types (`types.ts`).
-- `util/`: Pure helper utilities (formatting, roadmap helpers, maintenance mode check).
+- `util/`: Pure helper utilities (formatting, roadmap helpers, FAQ overview helpers, maintenance mode check).
 
 ## Tooling
 
@@ -34,6 +34,7 @@ Monorepo (npm workspaces, Node `>=22.23.4`, ESM) for the HAW Hamburg orientation
 - **ESLint** (`eslint.config.js`) with `typescript-eslint` and `eslint-plugin-astro`.
 - **oxfmt** (`oxfmt.config.ts`) for code formatting (with `astro`, `sortImports`, and `sortTailwindcss` enabled).
 - **Lefthook** (`lefthook.yml`) for git `pre-commit` and `pre-push` checks.
+- **GitHub Actions** (`.github/workflows/`): `check.yaml` runs all checks on pull requests, `deploy.yaml` checks, builds, and deploys on pushes to `main`.
 
 ## Commands
 

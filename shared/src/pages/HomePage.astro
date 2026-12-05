@@ -3,13 +3,14 @@ import CampusImage from "../assets/background/Campus-Berliner-Tor-2018.webp";
 import FacultyTiles from "../components/hero/faculty-tiles.astro";
 import Hero from "../components/hero/hero.astro";
 import OeInfoCard from "../components/oe-info/oe-info-card.astro";
-import RoadmapCard from "../components/roadmap/roadmap-card.astro";
+import RoadmapPicker from "../components/roadmap/roadmap-picker.astro";
 import SponsorCard from "../components/sponsor/sponsor-card.astro";
 import Wartungsarbeiten from "../components/wartungsarbeiten/wartungsarbeiten.astro";
 import { oeInfoCardDataByFaculty } from "../data/general-info";
 import { roadmapBuilderDataByPageId } from "../data/roadmap";
+import { studiengaengeByPage } from "../data/studiengaenge";
 import Layout from "../layouts/Layout.astro";
-import type { FacultyEntry, RoadmapData, StudiengangPageId } from "../types/types";
+import type { FacultyEntry, RoadmapPickerEntry, StudiengangPageId } from "../types/types";
 import { isMaintenanceMode } from "../util/maintenance.util";
 import { roadmapBuilder } from "../util/roadmap.util";
 
@@ -22,17 +23,23 @@ const { faculty, roadmapStudiengangPageIds } = Astro.props as Props;
 
 const isMaintenance = isMaintenanceMode();
 
-const roadmapData: RoadmapData[] = roadmapStudiengangPageIds.map((data) =>
-  roadmapBuilder(roadmapBuilderDataByPageId[data]),
-);
+const roadmapEntries: RoadmapPickerEntry[] = roadmapStudiengangPageIds.map((id) => {
+  const studiengaenge = studiengaengeByPage[id];
+
+  return {
+    id,
+    short: studiengaenge.map((studiengang) => studiengang.short).join("/"),
+    name: studiengaenge.map((studiengang) => studiengang.name).join(" und "),
+    roadmap: roadmapBuilder(roadmapBuilderDataByPageId[id]),
+  };
+});
 ---
 
 <Layout faculty={faculty} name="Start">
   <Hero
     backgroundImage={CampusImage}
-    imageAlt="HAW Hamburg Campus Berliner Tor"
     slot="hero"
-    subtitle="Herzlich Willkommen an der HAW Hamburg zum Studienstart an der Fakultät"
+    subtitle="Herzlich willkommen an der HAW Hamburg zum Studienstart an der Fakultät"
     title="Orientierungseinheit"
   >
     <FacultyTiles faculties={[faculty]} />
@@ -44,9 +51,7 @@ const roadmapData: RoadmapData[] = roadmapStudiengangPageIds.map((data) =>
     <>
       <OeInfoCard data={oeInfoCardDataByFaculty[faculty.id]} />
 
-      {roadmapData.map((data) => (
-        <RoadmapCard data={data} />
-      ))}
+      <RoadmapPicker entries={roadmapEntries} />
     </>
   )}
   <SponsorCard />

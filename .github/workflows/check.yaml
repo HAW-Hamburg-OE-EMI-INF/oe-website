@@ -1,0 +1,39 @@
+name: Check pull request
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        run: npm clean-install
+
+      - name: Check formatting (oxfmt)
+        run: npm run fmt:check
+
+      - name: Check TypeScript
+        run: npm run typecheck
+
+      - name: Run linter (ESLint)
+        run: npm run lint
+
+      - name: Build both sites
+        run: npm run build

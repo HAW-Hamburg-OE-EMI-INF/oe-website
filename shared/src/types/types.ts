@@ -87,7 +87,7 @@ export interface OeStartEvent {
   /** Abbreviated building code (e.g., BT21). */
   buildingShort: string;
   /** Room name or number. */
-  room: string;
+  room?: string;
   /** Google Maps link to the location. */
   mapsUrl: string;
 }
@@ -152,6 +152,18 @@ export interface RoadmapData {
   metadata: RoadmapMetadata;
   /** Ordered list of daily schedules. */
   days: RoadmapDay[];
+}
+
+/** Selectable roadmap in the study program picker on the home page. */
+export interface RoadmapPickerEntry {
+  /** Study program page the roadmap belongs to. */
+  id: StudiengangPageId;
+  /** Abbreviation shown in the picker (e.g., AI or ITS/ECS). */
+  short: string;
+  /** Full study program name(s) shown in the picker. */
+  name: string;
+  /** Roadmap displayed when this entry is selected. */
+  roadmap: RoadmapData;
 }
 
 /** Input structure used to assemble a complete {@link RoadmapData} object. */

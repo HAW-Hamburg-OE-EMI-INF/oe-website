@@ -4,21 +4,13 @@ import { Image } from "astro:assets";
 
 interface Props {
   backgroundImage?: ImageMetadata;
-  imageAlt?: string;
   title: string;
   subtitle?: string;
   compact?: boolean;
   class?: string;
 }
 
-const {
-  backgroundImage,
-  imageAlt,
-  title,
-  subtitle,
-  compact = false,
-  class: className = "",
-} = Astro.props;
+const { backgroundImage, title, subtitle, compact = false, class: className = "" } = Astro.props;
 ---
 
 <section
@@ -31,7 +23,7 @@ const {
   {backgroundImage && (
     <div class="absolute inset-0 z-0">
       <Image
-        alt={imageAlt ?? null}
+        alt=""
         class="h-full w-full scale-105 object-cover opacity-35 brightness-75 filter"
         loading="eager"
         src={backgroundImage}

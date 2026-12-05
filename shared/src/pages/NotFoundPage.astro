@@ -1,0 +1,47 @@
+---
+import Card from "../components/card/card.astro";
+import Hero from "../components/hero/hero.astro";
+import Link from "../components/ui/link.astro";
+import Layout from "../layouts/Layout.astro";
+import type { FacultyEntry } from "../types/types";
+
+interface Props {
+  faculty: FacultyEntry;
+}
+
+const { faculty } = Astro.props as Props;
+---
+
+<Layout faculty={faculty} name="Seite nicht gefunden" noindex>
+  <Hero
+    compact
+    slot="hero"
+    subtitle="Die aufgerufene Seite gibt es nicht (mehr)."
+    title="Seite nicht gefunden"
+  />
+
+  <Card heading="Hier geht es weiter" variant="white">
+    <ul class="list-disc space-y-3 pl-5 text-base leading-relaxed text-slate-700">
+      <li>
+        <Link href="/" variant="inline">
+          Startseite
+        </Link>
+        <span class="block text-sm text-slate-600">Termine, Treffpunkt und Roadmap der OE</span>
+      </li>
+      <li>
+        <Link href="/studiengang" variant="inline">
+          Studiengänge
+        </Link>
+        <span class="block text-sm text-slate-600">
+          Tutor*innen und Linksammlung je Studiengang
+        </span>
+      </li>
+      <li>
+        <Link href="/faq" variant="inline">
+          FAQ
+        </Link>
+        <span class="block text-sm text-slate-600">Antworten auf häufige Fragen</span>
+      </li>
+    </ul>
+  </Card>
+</Layout>

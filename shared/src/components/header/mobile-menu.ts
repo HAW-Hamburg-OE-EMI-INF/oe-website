@@ -3,26 +3,25 @@ function setupMobileMenu() {
   const menu = document.querySelector<HTMLElement>("#mobile-menu");
   if (!btn || !menu) return;
 
-  if (btn.dataset.menuInitialized === "true") return;
-  btn.dataset.menuInitialized = "true";
+  const isOpen = () => btn.getAttribute("aria-expanded") === "true";
 
-  const setMenuState = (isOpen: boolean) => {
-    btn.setAttribute("aria-expanded", isOpen ? "true" : "false");
-    btn.setAttribute("aria-label", isOpen ? "Menü schließen" : "Menü öffnen");
-    menu.setAttribute("data-open", isOpen ? "true" : "false");
-    menu.setAttribute("aria-hidden", isOpen ? "false" : "true");
-    if (isOpen) {
-      menu.removeAttribute("inert");
-    } else {
-      menu.setAttribute("inert", "");
-    }
+  const setMenuState = (open: boolean) => {
+    btn.setAttribute("aria-expanded", open ? "true" : "false");
+    btn.setAttribute("aria-label", open ? "Menü schließen" : "Menü öffnen");
+    menu.setAttribute("data-open", open ? "true" : "false");
+    menu.setAttribute("aria-hidden", open ? "false" : "true");
+    menu.toggleAttribute("inert", !open);
   };
 
   btn.addEventListener("click", () => {
-    const isCurrentlyOpen = btn.getAttribute("aria-expanded") === "true";
-    setMenuState(!isCurrentlyOpen);
+    setMenuState(!isOpen());
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape" || !isOpen()) return;
+    setMenuState(false);
+    btn.focus();
   });
 }
 
 setupMobileMenu();
-document.addEventListener("astro:after-swap", setupMobileMenu);

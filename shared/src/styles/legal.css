@@ -36,6 +36,7 @@
 
 .legal-content a {
   text-decoration: none;
+  overflow-wrap: anywhere;
 }
 
 .legal-content a:hover {

@@ -29,10 +29,10 @@ Das Projekt ist als Monorepo mit drei npm-Workspaces aufgebaut:
 - `components/`: Wiederverwendbare UI- und Bereichskomponenten (z. B. Header, Footer, Hero, Roadmap, FAQ, Studiengang-Karten, Wartungsseite).
 - `data/`: Zentrale Inhalts- und Konfigurationsdaten der Websites (siehe [Anleitung in `shared/src/data/README.md`](./shared/src/data/README.md)).
 - `layouts/`: Gemeinsames Grundlayout (`Layout.astro`).
-- `pages/`: Vollständige Seitenvorlagen (Startseite, FAQ, Studiengänge, Detailseiten, Impressum, Datenschutz), die von `emi/` und `inf/` eingebunden werden.
+- `pages/`: Vollständige Seitenvorlagen (Startseite, FAQ, Studiengänge, Detailseiten, Impressum, Datenschutz, 404-Seite), die von `emi/` und `inf/` eingebunden werden.
 - `styles/`: Gemeinsame Stylesheets und Tailwind-Basisdefinitionen.
 - `types/`: Gemeinsame TypeScript-Typdefinitionen.
-- `util/`: Hilfsfunktionen (z. B. Formatierung, Roadmap-Verarbeitung, Wartungsmodus).
+- `util/`: Hilfsfunktionen (z. B. Formatierung, Roadmap-Verarbeitung, FAQ-Übersicht, Wartungsmodus).
 
 ## Webseitendaten anpassen
 
@@ -84,7 +84,8 @@ Dadurch werden automatisch folgende Prüfungen ausgeführt:
 
 Das Deployment läuft automatisch über GitHub Actions (`.github/workflows/deploy.yaml`):
 
-- **Auslöser**: Jeder Push auf den `main`-Branch oder ein manueller Start im GitHub-Tab **Actions** über den Workflow _Deploy static content to Pages_ (`workflow_dispatch`).
+- **Pull Requests**: Für jeden Pull Request prüft der Workflow _Check pull request_ (`.github/workflows/check.yaml`) Formatierung, Typen und Linting und baut beide Websites. Deployt wird dabei nichts.
+- **Auslöser für das Deployment**: Jeder Push auf den `main`-Branch oder ein manueller Start im GitHub-Tab **Actions** über den Workflow _Deploy static content to Pages_ (`workflow_dispatch`).
 - **Prüfung & Build**: Die Pipeline prüft zuerst Formatierung (`oxfmt`), Typen (`typecheck`) und Linting (`ESLint`) und baut danach beide Websites (`emi/dist` und `inf/dist`).
 - **Veröffentlichung**: Beide Builds werden getrennt auf den jeweiligen `gh-pages`-Branch der zugehörigen GitHub-Pages-Repositories deployed (`oe-emi-pages` für EMI und `oe-inf-pages` für INF).
 - **Wartungsmodus beim Deployment**: Beim manuellen Start des Workflows kann die Option `maintenance_mode` aktiviert werden. Alternativ lässt sich der Wartungsmodus dauerhaft über die GitHub-Repository-Variable `MAINTENANCE_MODE` steuern.

@@ -16,7 +16,7 @@ const common: CommonRoadmapData = {
     {
       weekday: "Dienstag",
       date: "07.04",
-      eveningProgram: "Bar Abend 🍻 in Allermöhe (Stellbrinkweg 30)",
+      eveningProgram: "Barabend 🍻 in Allermöhe (Stellbrinkweg 30)",
     },
     {
       weekday: "Mittwoch",
@@ -31,7 +31,7 @@ const common: CommonRoadmapData = {
     {
       weekday: "Freitag",
       date: "10.04",
-      eveningProgram: "Party in Bergedorf (Ulmenliet 20) – Gratis für alle Erstsemesterstudenten",
+      eveningProgram: "Party in Bergedorf (Ulmenliet 20) – Gratis für alle Erstsemester",
     },
   ],
 };

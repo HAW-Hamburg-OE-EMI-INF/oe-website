@@ -1,0 +1,42 @@
+---
+import type { OeInfoCardData } from "../../types/types";
+import Link from "../ui/link.astro";
+
+export interface Props {
+  data: Pick<OeInfoCardData, "startDate" | "endDate" | "startEvent">;
+}
+
+const { data } = Astro.props as Props;
+const { startDate, endDate, startEvent } = data;
+
+const factClasses = "rounded-xl border border-slate-200/80 bg-slate-50 p-4";
+const termClasses = "text-primary-700 text-xs font-semibold tracking-wider uppercase";
+const valueClasses = "mt-1 text-base leading-snug font-semibold text-slate-900";
+---
+
+<dl class="grid grid-cols-1 gap-3 text-left sm:grid-cols-3">
+  <div class:list={factClasses}>
+    <dt class:list={termClasses}>Zeitraum</dt>
+    <dd class:list={valueClasses}>
+      {startDate} – {endDate}
+    </dd>
+  </div>
+
+  <div class:list={factClasses}>
+    <dt class:list={termClasses}>Start</dt>
+    <dd class:list={valueClasses}>
+      {startEvent.date}, {startEvent.time}
+    </dd>
+  </div>
+
+  <div class:list={factClasses}>
+    <dt class:list={termClasses}>Treffpunkt</dt>
+    <dd class:list={valueClasses}>
+      {startEvent.room && `${startEvent.room}, `}
+      <Link external href={startEvent.mapsUrl} variant="inline">
+        {startEvent.building}
+      </Link>{" "}
+      ({startEvent.buildingShort})
+    </dd>
+  </div>
+</dl>

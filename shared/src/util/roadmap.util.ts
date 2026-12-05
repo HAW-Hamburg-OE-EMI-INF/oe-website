@@ -16,7 +16,7 @@ export const roadmapBuilder = (builder: RoadmapBuilderData): RoadmapData => {
       subtitle: `OE ${common.semester} ${studiengangName} Roadmap`,
       room,
     },
-    days: days.flatMap((day, index) => ({
+    days: days.map((day, index) => ({
       ...common.days[index],
       ...day,
     })),
