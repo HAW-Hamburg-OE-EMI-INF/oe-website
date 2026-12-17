@@ -1,5 +1,9 @@
 @import "tailwindcss";
 @source "..";
+@custom-variant dark (&:where(.dark, .dark *));
+@custom-variant theme-system (&:where(html[data-theme-mode="system"], html[data-theme-mode="system"] *));
+@custom-variant theme-light (&:where(html[data-theme-mode="light"], html[data-theme-mode="light"] *));
+@custom-variant theme-dark (&:where(html[data-theme-mode="dark"], html[data-theme-mode="dark"] *));
 
 @theme {
   --font-sans:
@@ -21,8 +25,21 @@
 }
 
 :root {
+  color-scheme: light;
   --color-bg-page: #f8fafc;
   --color-text-main: #1e293b;
+  --color-focus-ring: var(--color-primary-600);
+  --color-link: var(--color-primary-600);
+  --color-link-hover: var(--color-primary-800);
+}
+
+:root.dark {
+  color-scheme: dark;
+  --color-bg-page: #020617;
+  --color-text-main: #e2e8f0;
+  --color-focus-ring: var(--color-primary-400);
+  --color-link: var(--color-primary-300);
+  --color-link-hover: var(--color-primary-200);
 }
 
 @layer components {
@@ -52,7 +69,7 @@
 
   /* Uniform, clearly visible keyboard focus indicator for all interactive elements */
   :focus-visible {
-    outline: 2px solid var(--color-primary-600);
+    outline: 2px solid var(--color-focus-ring);
     outline-offset: 2px;
   }
 
@@ -79,12 +96,12 @@
   }
 
   a {
-    color: var(--color-primary-600);
+    color: var(--color-link);
     text-decoration: none;
     transition: color 0.15s ease;
   }
 
   a:hover {
-    color: var(--color-primary-800);
+    color: var(--color-link-hover);
   }
 }

@@ -13,14 +13,18 @@ const { metadata, days } = data;
 ---
 
 <div class="mb-6 flex flex-wrap items-center gap-4 sm:gap-5">
-  <OeLogo class="h-16 w-16 shrink-0 sm:h-20 sm:w-20" />
+  <OeLogo class="h-16 w-16 shrink-0 sm:h-20 sm:w-20 dark:rounded-full dark:bg-slate-100/95 dark:p-1" />
 
   <div class="min-w-[min(100%,12.5rem)] flex-1 space-y-0.5">
-    <h2 class="text-2xl leading-tight font-bold tracking-tight text-slate-900 sm:text-3xl">
+    <h2 class="text-2xl leading-tight font-bold tracking-tight text-slate-900 sm:text-3xl dark:text-slate-100">
       {metadata.title}
     </h2>
-    <p class="text-primary-700 text-sm font-semibold sm:text-base">{metadata.subtitle}</p>
-    <p class="text-sm font-medium text-slate-700 sm:text-base">{metadata.room}</p>
+    <p class="text-primary-700 dark:text-primary-300 text-sm font-semibold sm:text-base">
+      {metadata.subtitle}
+    </p>
+    <p class="text-sm font-medium text-slate-700 sm:text-base dark:text-slate-300">
+      {metadata.room}
+    </p>
   </div>
 </div>
 
@@ -47,7 +51,7 @@ const { metadata, days } = data;
    */}
   <button
     aria-label="Vorherige Tage anzeigen"
-    class="text-primary-700 hover:bg-primary-50 hover:border-primary-300 absolute top-[calc(50%-2.5rem)] left-0 z-20 inline-flex h-10 w-10 -translate-x-1/2 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-slate-200 bg-white shadow-md transition-colors duration-200 pointer-coarse:hidden"
+    class="text-primary-700 hover:bg-primary-50 hover:border-primary-300 dark:text-primary-300 dark:hover:border-primary-400 absolute top-[calc(50%-2.5rem)] left-0 z-20 inline-flex h-10 w-10 -translate-x-1/2 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-slate-200 bg-white shadow-md transition-colors duration-200 dark:border-slate-700 dark:bg-slate-800 dark:hover:bg-slate-700 pointer-coarse:hidden"
     data-roadmap-scroll="prev"
     hidden
     type="button"
@@ -56,7 +60,7 @@ const { metadata, days } = data;
   </button>
   <button
     aria-label="Nächste Tage anzeigen"
-    class="text-primary-700 hover:bg-primary-50 hover:border-primary-300 absolute top-[calc(50%-2.5rem)] right-0 z-20 inline-flex h-10 w-10 translate-x-1/2 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-slate-200 bg-white shadow-md transition-colors duration-200 pointer-coarse:hidden"
+    class="text-primary-700 hover:bg-primary-50 hover:border-primary-300 dark:text-primary-300 dark:hover:border-primary-400 absolute top-[calc(50%-2.5rem)] right-0 z-20 inline-flex h-10 w-10 translate-x-1/2 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-slate-200 bg-white shadow-md transition-colors duration-200 dark:border-slate-700 dark:bg-slate-800 dark:hover:bg-slate-700 pointer-coarse:hidden"
     data-roadmap-scroll="next"
     hidden
     type="button"
@@ -65,8 +69,8 @@ const { metadata, days } = data;
   </button>
 </div>
 
-<div class="mt-5 flex items-center justify-center gap-2 border-t border-slate-100 pt-4 text-slate-700">
-  <OeLogo class="h-6 w-6 shrink-0" />
+<div class="mt-5 flex items-center justify-center gap-2 border-t border-slate-100 pt-4 text-slate-700 dark:border-slate-800 dark:text-slate-300">
+  <OeLogo class="h-6 w-6 shrink-0 dark:rounded-full dark:bg-slate-100/95 dark:p-0.5" />
   <span class="text-xs font-bold tracking-tight sm:text-sm">Orientierungseinheit</span>
 </div>
 

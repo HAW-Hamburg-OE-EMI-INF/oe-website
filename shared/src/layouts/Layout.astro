@@ -19,14 +19,35 @@ const { name, faculty, description, noindex = false } = Astro.props;
   <head>
     <meta charset="UTF-8" />
     <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <meta content="light dark" name="color-scheme" />
     <title>{name} - Orientierungseinheit {faculty.short}</title>
     {description && <meta content={description} name="description" />}
     {noindex && <meta content="noindex" name="robots" />}
     <link href="/favicon.ico" rel="icon" type="image/x-icon" />
+    {/* eslint-disable-next-line astro/no-unsafe-inline-scripts -- Synchronous head script prevents FOUC before first paint. */}
+    <script is:inline>
+      (() => {
+        const root = document.documentElement;
+        const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+        let mode = "system";
+        try {
+          const stored = localStorage.getItem("theme");
+          if (stored === "light" || stored === "dark") {
+            mode = stored;
+          }
+        } catch {
+          // Ignore storage errors in restricted private-browsing contexts
+        }
+        const isDark = mode === "dark" || (mode === "system" && prefersDark);
+        root.dataset.themeMode = mode;
+        root.classList.toggle("dark", isDark);
+        root.style.colorScheme = isDark ? "dark" : "light";
+      })();
+    </script>
   </head>
-  <body class="selection:bg-primary-200 selection:text-primary-900 flex min-h-screen flex-col bg-slate-50 text-slate-800 antialiased">
+  <body class="selection:bg-primary-200 selection:text-primary-900 dark:selection:bg-primary-800 dark:selection:text-primary-100 flex min-h-screen flex-col bg-slate-50 text-slate-800 antialiased dark:bg-slate-950 dark:text-slate-200">
     <a
-      class="text-primary-700 sr-only z-50 rounded-md bg-white px-4 py-2 font-semibold shadow-md focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
+      class="text-primary-700 dark:text-primary-300 sr-only z-50 rounded-md bg-white px-4 py-2 font-semibold shadow-md focus:not-sr-only focus:fixed focus:top-3 focus:left-3 dark:bg-slate-900"
       href="#main"
     >
       Zum Inhalt springen

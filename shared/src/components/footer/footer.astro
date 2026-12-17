@@ -11,11 +11,11 @@ const { faculty } = Astro.props as Props;
 const currentYear = new Date().getFullYear();
 ---
 
-<footer class="mt-auto border-t border-slate-200 bg-white py-8">
+<footer class="mt-auto border-t border-slate-200 bg-white py-8 dark:border-slate-800 dark:bg-slate-900">
   <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-    <div class="flex flex-col items-center justify-between gap-4 text-sm text-slate-500 md:flex-row">
+    <div class="flex flex-col items-center justify-between gap-4 text-sm text-slate-500 md:flex-row dark:text-slate-400">
       <div class="flex flex-wrap items-center gap-2 text-center md:text-left">
-        <span class="font-semibold text-slate-700">OE HAW Hamburg</span>
+        <span class="font-semibold text-slate-700 dark:text-slate-200">OE HAW Hamburg</span>
         <span>&bull;</span>
         <span>
           &copy; {currentYear} OE-{faculty.short}

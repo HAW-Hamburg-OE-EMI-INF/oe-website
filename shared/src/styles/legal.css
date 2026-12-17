@@ -50,3 +50,26 @@
   color: #334155;
   font-size: 0.95rem;
 }
+
+:root.dark .legal-content h1 {
+  color: #f8fafc;
+  border-bottom-color: #334155;
+}
+
+:root.dark .legal-content h2 {
+  color: #f8fafc;
+}
+
+:root.dark .legal-content h3 {
+  color: #e2e8f0;
+}
+
+:root.dark .legal-content p,
+:root.dark .legal-content ul,
+:root.dark .legal-content ol {
+  color: #cbd5e1;
+}
+
+:root.dark .legal-content a:hover {
+  color: var(--color-primary-300, #8ac5ff);
+}

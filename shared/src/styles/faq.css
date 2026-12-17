@@ -64,3 +64,40 @@
 .faq-content .faq-callout strong {
   color: var(--color-primary-900, #003180);
 }
+
+:root.dark .faq-content {
+  color: #cbd5e1;
+}
+
+:root.dark .faq-content a {
+  text-decoration-color: var(--color-primary-500, #1976d2);
+}
+
+:root.dark .faq-content a:hover {
+  text-decoration-color: var(--color-primary-300, #8ac5ff);
+}
+
+:root.dark .faq-content code {
+  color: #f1f5f9;
+  background-color: #1e293b;
+  border-color: #334155;
+}
+
+:root.dark .faq-content li::marker {
+  color: var(--color-primary-400, #488fef);
+}
+
+:root.dark .faq-content mark {
+  background-color: var(--color-primary-900, #003180);
+  color: var(--color-primary-100, #dbeafe);
+}
+
+:root.dark .faq-content .faq-callout {
+  background-color: var(--color-primary-950, #001e67);
+  border-left-color: var(--color-primary-400, #488fef);
+  color: var(--color-primary-100, #dbeafe);
+}
+
+:root.dark .faq-content .faq-callout strong {
+  color: var(--color-primary-200, #bfdbfe);
+}
