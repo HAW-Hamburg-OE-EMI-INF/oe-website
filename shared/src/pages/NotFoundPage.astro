@@ -20,19 +20,21 @@ const { faculty } = Astro.props as Props;
     title="Seite nicht gefunden"
   />
 
-  <Card heading="Hier geht es weiter" variant="white">
-    <ul class="list-disc space-y-3 pl-5 text-base leading-relaxed text-slate-700">
+  <Card heading="Hier geht es weiter" variant="surface">
+    <ul class="text-on-surface list-disc space-y-3 pl-5 text-base leading-relaxed">
       <li>
         <Link href="/" variant="inline">
           Startseite
         </Link>
-        <span class="block text-sm text-slate-600">Termine, Treffpunkt und Roadmap der OE</span>
+        <span class="text-on-surface-variant block text-sm">
+          Termine, Treffpunkt und Roadmap der OE
+        </span>
       </li>
       <li>
         <Link href="/studiengang" variant="inline">
           Studiengänge
         </Link>
-        <span class="block text-sm text-slate-600">
+        <span class="text-on-surface-variant block text-sm">
           Tutor*innen und Linksammlung je Studiengang
         </span>
       </li>
@@ -40,7 +42,7 @@ const { faculty } = Astro.props as Props;
         <Link href="/faq" variant="inline">
           FAQ
         </Link>
-        <span class="block text-sm text-slate-600">Antworten auf häufige Fragen</span>
+        <span class="text-on-surface-variant block text-sm">Antworten auf häufige Fragen</span>
       </li>
     </ul>
   </Card>

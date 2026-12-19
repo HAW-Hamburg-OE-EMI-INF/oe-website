@@ -14,22 +14,22 @@ const { data } = Astro.props as Props;
 const { studiengaenge, faculty } = data;
 ---
 
-<Card class="text-center" variant="white">
+<Card class="text-center" variant="surface">
   <div class="mx-auto max-w-3xl space-y-4 text-center">
-    <p class="text-primary-700 text-lg leading-relaxed font-semibold sm:text-xl">
+    <p class="text-primary text-lg leading-relaxed font-semibold sm:text-xl">
       Hier findet ihr alle Infos zur Orientierungseinheit der Studiengänge{" "}
       <OeStudiengaengeList studiengaenge={studiengaenge} />.
     </p>
 
     <OeFacts data={data} />
 
-    <p class="text-base leading-relaxed text-slate-600 sm:text-lg">
+    <p class="text-on-surface-variant text-base leading-relaxed sm:text-lg">
       Während der Orientierungswoche werden wir euch mit allen Infos rund ums Studium versorgen und
       euch die Möglichkeit geben, euch zu vernetzen, eine Menge Spaß zu haben und eure Fragen
       beantwortet zu bekommen.
     </p>
 
-    <p class="text-base leading-relaxed text-slate-600 sm:text-lg">
+    <p class="text-on-surface-variant text-base leading-relaxed sm:text-lg">
       Falls ihr vorab schon Fragen habt, schaut auf unsere{" "}
       <Link href="/faq" variant="inline">
         FAQ-Seite
@@ -40,7 +40,7 @@ const { studiengaenge, faculty } = data;
       </Link>
     </p>
 
-    <p class="text-base leading-relaxed text-slate-600 sm:text-lg">
+    <p class="text-on-surface-variant text-base leading-relaxed sm:text-lg">
       Eine kleine Linksammlung und erste Informationen für die jeweiligen Studiengänge findet ihr
       außerdem unter{" "}
       <Link href="/studiengang" variant="inline">
@@ -49,6 +49,6 @@ const { studiengaenge, faculty } = data;
       .
     </p>
 
-    <p class="text-primary-700 text-base font-semibold sm:text-lg">Wir freuen uns auf euch :)</p>
+    <p class="text-primary text-base font-semibold sm:text-lg">Wir freuen uns auf euch :)</p>
   </div>
 </Card>

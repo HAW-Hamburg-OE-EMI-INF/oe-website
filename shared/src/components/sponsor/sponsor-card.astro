@@ -5,18 +5,20 @@ import fveiLogo from "../../assets/logo/logo_FvEI_komplett.svg";
 import Card from "../card/card.astro";
 ---
 
-<Card class="text-center" variant="white">
+<Card class="text-center" variant="surface">
   <div class="mx-auto flex max-w-2xl flex-col items-center gap-4">
-    <p class="text-sm leading-relaxed text-slate-800 sm:text-base">
+    <p class="text-on-surface text-sm leading-relaxed sm:text-base">
       <strong>
         Ein besonderer Dank an den Förderverein Elektrotechnik und Informatik der HAW Hamburg e.V.
         für die anhaltende finanzielle Unterstützung unserer OE.
       </strong>
     </p>
-    <Image
-      alt="Logo des Fördervereins Elektrotechnik und Informatik der HAW Hamburg e.V."
-      class="h-12 w-auto object-contain sm:h-14"
-      src={fveiLogo}
-    />
+    <div class="dark:bg-inverse-surface dark:rounded-xl dark:px-4 dark:py-2.5">
+      <Image
+        alt="Logo des Fördervereins Elektrotechnik und Informatik der HAW Hamburg e.V."
+        class="h-12 w-auto object-contain sm:h-14"
+        src={fveiLogo}
+      />
+    </div>
   </div>
 </Card>

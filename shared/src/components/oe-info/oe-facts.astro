@@ -9,9 +9,9 @@ export interface Props {
 const { data } = Astro.props as Props;
 const { startDate, endDate, startEvent } = data;
 
-const factClasses = "rounded-xl border border-slate-200/80 bg-slate-50 p-4";
-const termClasses = "text-primary-700 text-xs font-semibold tracking-wider uppercase";
-const valueClasses = "mt-1 text-base leading-snug font-semibold text-slate-900";
+const factClasses = "rounded-xl border border-outline-variant bg-surface-container p-4";
+const termClasses = "text-primary text-xs font-semibold tracking-wider uppercase";
+const valueClasses = "mt-1 text-base leading-snug font-semibold text-on-surface";
 ---
 
 <dl class="grid grid-cols-1 gap-3 text-left sm:grid-cols-3">

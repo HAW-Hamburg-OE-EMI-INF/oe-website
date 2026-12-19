@@ -18,7 +18,7 @@ const navItems = [
 ];
 ---
 
-<header class="sticky top-0 z-40 w-full border-b border-slate-200 bg-white">
+<header class="border-outline-variant bg-surface-container-low sticky top-0 z-40 w-full border-b">
   <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
     <div class="flex h-16 items-center">
       <HeaderLogo class="justify-start" faculty={faculty} />
@@ -36,7 +36,7 @@ const navItems = [
           aria-controls="mobile-menu"
           aria-expanded="false"
           aria-label="Menü öffnen"
-          class="group inline-flex h-10 w-10 items-center justify-center rounded-lg text-slate-600 hover:bg-slate-100 md:hidden"
+          class="group text-on-surface-variant hover:bg-surface-container-high inline-flex h-10 w-10 items-center justify-center rounded-lg md:hidden"
           id="mobile-menu-btn"
           type="button"
         >
@@ -57,7 +57,7 @@ const navItems = [
     id="mobile-menu"
     inert
   >
-    <div class="overflow-hidden border-t border-slate-200 bg-white">
+    <div class="border-outline-variant bg-surface-container-low overflow-hidden border-t">
       <div class="-translate-y-1 space-y-1 px-4 pt-2 pb-4 opacity-0 transition-all duration-300 ease-out group-data-[open=true]/menu:translate-y-0 group-data-[open=true]/menu:opacity-100">
         {navItems.map((item) => (
           <NavItem href={item.href} label={item.label} variant="mobile" />

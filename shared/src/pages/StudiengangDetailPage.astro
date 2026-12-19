@@ -49,19 +49,19 @@ const roadmapData =
     title={studiengangNames}
   />
 
-  <Card heading=`Eure ${tutorTitle}-Tutor*innen` variant="white">
-    <p class="text-base leading-relaxed text-slate-700">
+  <Card heading=`Eure ${tutorTitle}-Tutor*innen` variant="surface">
+    <p class="text-on-surface-variant text-base leading-relaxed">
       {formattedTutors || "Die Tutor*innen für diesen Studiengang werden noch bekanntgegeben."}
     </p>
   </Card>
 
   {!isMaintenance && roadmapData && (
-    <Card class="page-content-wide" variant="white">
+    <Card class="page-content-wide" variant="surface">
       <RoadmapContent data={roadmapData} />
     </Card>
   )}
 
-  <Card heading="Linksammlung" variant="white">
+  <Card heading="Linksammlung" variant="surface">
     <ul class="list-disc space-y-3 pl-5">
       {links.map((link) => (
         <li class="leading-relaxed">
@@ -73,7 +73,9 @@ const roadmapData =
               <Badge variant="mono">Teams&#x2011;Code:&nbsp;{link.teamsCode}</Badge>
             )}
           </div>
-          {link.note && <span class="mt-0.5 block text-sm text-slate-600">{link.note}</span>}
+          {link.note && (
+            <span class="text-on-surface-variant mt-0.5 block text-sm">{link.note}</span>
+          )}
         </li>
       ))}
     </ul>

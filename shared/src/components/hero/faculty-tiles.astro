@@ -21,9 +21,11 @@ const isSingle = faculties.length === 1;
   ]}
 >
   {faculties.map((fac) => (
-    <div class="bg-primary-800/80 border-primary-400/25 flex min-h-15 items-center gap-3 rounded-xl border p-3 shadow-xs backdrop-blur-xs sm:min-h-17 sm:p-3.5">
+    <div class="bg-on-primary-fixed/35 border-on-primary/20 dark:bg-surface-container-lowest/45 dark:border-on-primary-container/20 flex min-h-15 items-center gap-3 rounded-xl border p-3 shadow-xs backdrop-blur-xs sm:min-h-17 sm:p-3.5">
       <Badge variant="glass">{fac.short}</Badge>
-      <span class="text-primary-50 text-xs leading-snug font-medium sm:text-sm">{fac.name}</span>
+      <span class="text-on-primary dark:text-on-primary-container text-xs leading-snug font-medium sm:text-sm">
+        {fac.name}
+      </span>
     </div>
   ))}
 </div>

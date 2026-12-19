@@ -2,7 +2,7 @@
 import type { SvgComponent } from "astro/types";
 
 export type CardElement = "div" | "nav" | "article" | "section";
-export type CardVariant = "white" | "primary";
+export type CardVariant = "surface" | "primary";
 export type CardPadding = "sm" | "md" | "lg";
 
 export interface Props {
@@ -17,7 +17,7 @@ export interface Props {
 
 const {
   as = "div",
-  variant = "white",
+  variant = "surface",
   padding = "md",
   heading,
   headingTrailingIcon: HeadingTrailingIcon,
@@ -28,8 +28,15 @@ const {
 const Tag = as;
 
 const variantClasses: Record<CardVariant, string> = {
-  white: "bg-white border border-slate-200 shadow-xs text-slate-900",
-  primary: "bg-primary-700 text-white shadow-md",
+  surface: "bg-surface-container-low border border-outline-variant shadow-xs text-on-surface",
+  primary:
+    "bg-primary text-on-primary dark:bg-primary-container dark:text-on-primary-container shadow-md",
+};
+
+const iconContainerClasses: Record<CardVariant, string> = {
+  surface: "bg-primary-container text-on-primary-container",
+  primary:
+    "bg-on-primary/15 text-on-primary dark:bg-on-primary-container/15 dark:text-on-primary-container",
 };
 
 const paddingClasses: Record<CardPadding, string> = {
@@ -46,7 +53,12 @@ const paddingClasses: Record<CardPadding, string> = {
   {(heading || HeadingTrailingIcon) && (
     <div class="mb-4 flex items-center gap-3">
       {HeadingTrailingIcon && (
-        <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-white/15 text-white">
+        <div
+          class:list={[
+            "flex h-10 w-10 shrink-0 items-center justify-center rounded-lg",
+            iconContainerClasses[variant],
+          ]}
+        >
           <HeadingTrailingIcon class="h-6 w-6" />
         </div>
       )}

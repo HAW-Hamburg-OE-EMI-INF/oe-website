@@ -13,16 +13,16 @@ const questionAttributes = { [FAQ_QUESTION_ATTRIBUTE]: true };
 ---
 
 <details
-  class="group open:border-primary-200 rounded-xl border border-slate-200/90 bg-white transition-all duration-150 open:shadow-xs"
+  class="group open:border-primary/50 border-outline-variant bg-surface-container-low rounded-xl border transition-all duration-150 open:shadow-xs"
   {...questionAttributes}
 >
-  <summary class="flex cursor-pointer items-center justify-between gap-4 rounded-xl px-5 py-4 font-semibold text-slate-900 select-none hover:bg-slate-50/70">
+  <summary class="text-on-surface hover:bg-surface-container flex cursor-pointer items-center justify-between gap-4 rounded-xl px-5 py-4 font-semibold select-none">
     <span class="text-sm sm:text-base">{question}</span>
-    <span class="bg-primary-50 text-primary-700 group-open:bg-primary-600 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg group-open:rotate-180 group-open:text-white">
+    <span class="bg-primary-container text-on-primary-container group-open:bg-primary group-open:text-on-primary flex h-7 w-7 shrink-0 items-center justify-center rounded-lg group-open:rotate-180">
       <ChevronDownIcon class="h-4 w-4" />
     </span>
   </summary>
-  <div class="prose-content faq-content border-t border-slate-100 px-5 pt-3.5 pb-4.5">
+  <div class="prose-content faq-content border-outline-variant border-t px-5 pt-3.5 pb-4.5">
     <slot />
   </div>
 </details>

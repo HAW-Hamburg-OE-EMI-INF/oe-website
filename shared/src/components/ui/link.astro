@@ -14,8 +14,8 @@ const isExternal = external ?? /^https?:\/\//.test(href);
 
 const variantClasses: Record<LinkVariant, string> = {
   inline:
-    "text-primary-600 hover:text-primary-800 font-medium underline underline-offset-2 transition-colors",
-  subtle: "hover:text-primary-700",
+    "text-primary hover:text-on-primary-container font-medium underline underline-offset-2 transition-colors",
+  subtle: "text-on-surface-variant hover:text-primary transition-colors",
   unstyled: "",
 };
 

@@ -16,11 +16,11 @@ const { metadata, days } = data;
   <OeLogo class="h-16 w-16 shrink-0 sm:h-20 sm:w-20" />
 
   <div class="min-w-[min(100%,12.5rem)] flex-1 space-y-0.5">
-    <h2 class="text-2xl leading-tight font-bold tracking-tight text-slate-900 sm:text-3xl">
+    <h2 class="text-on-surface text-2xl leading-tight font-bold tracking-tight sm:text-3xl">
       {metadata.title}
     </h2>
-    <p class="text-primary-700 text-sm font-semibold sm:text-base">{metadata.subtitle}</p>
-    <p class="text-sm font-medium text-slate-700 sm:text-base">{metadata.room}</p>
+    <p class="text-primary text-sm font-semibold sm:text-base">{metadata.subtitle}</p>
+    <p class="text-on-surface-variant text-sm font-medium sm:text-base">{metadata.room}</p>
   </div>
 </div>
 
@@ -47,7 +47,7 @@ const { metadata, days } = data;
    */}
   <button
     aria-label="Vorherige Tage anzeigen"
-    class="text-primary-700 hover:bg-primary-50 hover:border-primary-300 absolute top-[calc(50%-2.5rem)] left-0 z-20 inline-flex h-10 w-10 -translate-x-1/2 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-slate-200 bg-white shadow-md transition-colors duration-200 pointer-coarse:hidden"
+    class="text-primary hover:bg-primary-container hover:text-on-primary-container hover:border-primary border-outline-variant bg-surface-container-high absolute top-[calc(50%-2.5rem)] left-0 z-20 inline-flex h-10 w-10 -translate-x-1/2 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border shadow-md transition-colors duration-200 pointer-coarse:hidden"
     data-roadmap-scroll="prev"
     hidden
     type="button"
@@ -56,7 +56,7 @@ const { metadata, days } = data;
   </button>
   <button
     aria-label="Nächste Tage anzeigen"
-    class="text-primary-700 hover:bg-primary-50 hover:border-primary-300 absolute top-[calc(50%-2.5rem)] right-0 z-20 inline-flex h-10 w-10 translate-x-1/2 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-slate-200 bg-white shadow-md transition-colors duration-200 pointer-coarse:hidden"
+    class="text-primary hover:bg-primary-container hover:text-on-primary-container hover:border-primary border-outline-variant bg-surface-container-high absolute top-[calc(50%-2.5rem)] right-0 z-20 inline-flex h-10 w-10 translate-x-1/2 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border shadow-md transition-colors duration-200 pointer-coarse:hidden"
     data-roadmap-scroll="next"
     hidden
     type="button"
@@ -65,7 +65,7 @@ const { metadata, days } = data;
   </button>
 </div>
 
-<div class="mt-5 flex items-center justify-center gap-2 border-t border-slate-100 pt-4 text-slate-700">
+<div class="border-outline-variant text-on-surface-variant mt-5 flex items-center justify-center gap-2 border-t pt-4">
   <OeLogo class="h-6 w-6 shrink-0" />
   <span class="text-xs font-bold tracking-tight sm:text-sm">Orientierungseinheit</span>
 </div>
