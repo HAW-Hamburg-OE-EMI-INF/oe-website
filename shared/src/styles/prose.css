@@ -7,20 +7,20 @@
 }
 
 .prose-content a {
-  color: var(--color-primary-600, #005eb6);
+  color: var(--md-primary);
   transition:
     color 0.15s ease,
     text-decoration-color 0.15s ease;
 }
 
 .prose-content a:hover {
-  color: var(--color-primary-800, #003ca0);
+  color: var(--md-on-primary-container);
 }
 
 .prose-content strong,
 .prose-content b {
   font-weight: 600;
-  color: #0f172a;
+  color: var(--md-on-surface);
 }
 
 .prose-content ul,

@@ -1,28 +1,86 @@
 @import "tailwindcss";
 @source "..";
 
+@custom-variant dark {
+  &:where(.dark, .dark *) {
+    @slot;
+  }
+  @media (prefers-color-scheme: dark) {
+    &:where(:root:not(.light), :root:not(.light) *) {
+      @slot;
+    }
+  }
+}
+
 @theme {
   --font-sans:
     "Roboto", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue",
     Arial, sans-serif;
 
-  /* HAW Hamburg & OE Blue Scale */
-  --color-primary-50: #eff6ff;
-  --color-primary-100: #dbeafe;
-  --color-primary-200: #bfdbfe;
-  --color-primary-300: #8ac5ff;
-  --color-primary-400: #488fef;
-  --color-primary-500: #1976d2;
-  --color-primary-600: #005eb6;
-  --color-primary-700: #00479b;
-  --color-primary-800: #003ca0;
-  --color-primary-900: #003180;
-  --color-primary-950: #001e67;
+  /* Strip all default Tailwind colors so only Material Design 3 tokens exist */
+  --color-*: initial;
 }
 
-:root {
-  --color-bg-page: #f8fafc;
-  --color-text-main: #1e293b;
+@theme inline {
+  /* Primary */
+  --color-primary: var(--md-primary);
+  --color-on-primary: var(--md-on-primary);
+  --color-primary-container: var(--md-primary-container);
+  --color-on-primary-container: var(--md-on-primary-container);
+  --color-inverse-primary: var(--md-inverse-primary);
+  --color-primary-fixed: var(--md-primary-fixed);
+  --color-primary-fixed-dim: var(--md-primary-fixed-dim);
+  --color-on-primary-fixed: var(--md-on-primary-fixed);
+  --color-on-primary-fixed-variant: var(--md-on-primary-fixed-variant);
+
+  /* Secondary */
+  --color-secondary: var(--md-secondary);
+  --color-on-secondary: var(--md-on-secondary);
+  --color-secondary-container: var(--md-secondary-container);
+  --color-on-secondary-container: var(--md-on-secondary-container);
+  --color-secondary-fixed: var(--md-secondary-fixed);
+  --color-secondary-fixed-dim: var(--md-secondary-fixed-dim);
+  --color-on-secondary-fixed: var(--md-on-secondary-fixed);
+  --color-on-secondary-fixed-variant: var(--md-on-secondary-fixed-variant);
+
+  /* Tertiary */
+  --color-tertiary: var(--md-tertiary);
+  --color-on-tertiary: var(--md-on-tertiary);
+  --color-tertiary-container: var(--md-tertiary-container);
+  --color-on-tertiary-container: var(--md-on-tertiary-container);
+  --color-tertiary-fixed: var(--md-tertiary-fixed);
+  --color-tertiary-fixed-dim: var(--md-tertiary-fixed-dim);
+  --color-on-tertiary-fixed: var(--md-on-tertiary-fixed);
+  --color-on-tertiary-fixed-variant: var(--md-on-tertiary-fixed-variant);
+
+  /* Error */
+  --color-error: var(--md-error);
+  --color-on-error: var(--md-on-error);
+  --color-error-container: var(--md-error-container);
+  --color-on-error-container: var(--md-on-error-container);
+
+  /* Surface / Background */
+  --color-background: var(--md-background);
+  --color-on-background: var(--md-on-background);
+  --color-surface: var(--md-surface);
+  --color-on-surface: var(--md-on-surface);
+  --color-surface-dim: var(--md-surface-dim);
+  --color-surface-bright: var(--md-surface-bright);
+  --color-surface-variant: var(--md-surface-variant);
+  --color-on-surface-variant: var(--md-on-surface-variant);
+  --color-surface-container-lowest: var(--md-surface-container-lowest);
+  --color-surface-container-low: var(--md-surface-container-low);
+  --color-surface-container: var(--md-surface-container);
+  --color-surface-container-high: var(--md-surface-container-high);
+  --color-surface-container-highest: var(--md-surface-container-highest);
+  --color-inverse-surface: var(--md-inverse-surface);
+  --color-inverse-on-surface: var(--md-inverse-on-surface);
+
+  /* Outline / Utility */
+  --color-outline: var(--md-outline);
+  --color-outline-variant: var(--md-outline-variant);
+  --color-shadow: var(--md-shadow);
+  --color-scrim: var(--md-scrim);
 }
 
 @layer components {
@@ -39,8 +97,8 @@
 @layer base {
   html {
     font-family: var(--font-sans);
-    background-color: var(--color-bg-page);
-    color: var(--color-text-main);
+    background-color: var(--md-surface);
+    color: var(--md-on-surface);
   }
 
   body {
@@ -52,7 +110,7 @@
 
   /* Uniform, clearly visible keyboard focus indicator for all interactive elements */
   :focus-visible {
-    outline: 2px solid var(--color-primary-600);
+    outline: 2px solid var(--md-primary);
     outline-offset: 2px;
   }
 
@@ -79,12 +137,12 @@
   }
 
   a {
-    color: var(--color-primary-600);
+    color: var(--md-primary);
     text-decoration: none;
     transition: color 0.15s ease;
   }
 
   a:hover {
-    color: var(--color-primary-800);
+    color: var(--md-on-primary-container);
   }
 }

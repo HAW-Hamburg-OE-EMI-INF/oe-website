@@ -4,8 +4,8 @@
   font-size: 1.875rem;
   line-height: 2.25rem;
   font-weight: 700;
-  color: #0f172a;
-  border-bottom: 1px solid #e2e8f0;
+  color: var(--md-on-surface);
+  border-bottom: 1px solid var(--md-outline-variant);
   padding-bottom: 1rem;
   margin-bottom: 1.5rem;
 }
@@ -14,7 +14,7 @@
   font-size: 1.25rem;
   line-height: 1.75rem;
   font-weight: 600;
-  color: #0f172a;
+  color: var(--md-on-surface);
   margin-top: 2rem;
   margin-bottom: 0.5rem;
 }
@@ -23,14 +23,14 @@
   font-size: 1.05rem;
   line-height: 1.5rem;
   font-weight: 600;
-  color: #1e293b;
+  color: var(--md-on-surface);
   margin-top: 1.25rem;
   margin-bottom: 0.35rem;
 }
 
 .legal-content p {
   font-size: 0.95rem;
-  color: #334155;
+  color: var(--md-on-surface-variant);
   margin-bottom: 1rem;
 }
 
@@ -40,13 +40,13 @@
 }
 
 .legal-content a:hover {
-  color: var(--color-primary-700, #00479b);
+  color: var(--md-on-primary-container);
   text-decoration: underline;
 }
 
 .legal-content ul,
 .legal-content ol {
   margin-bottom: 1rem;
-  color: #334155;
+  color: var(--md-on-surface-variant);
   font-size: 0.95rem;
 }

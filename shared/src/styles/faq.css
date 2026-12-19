@@ -1,7 +1,7 @@
 @import "./prose.css";
 
 .faq-content {
-  color: #475569;
+  color: var(--md-on-surface-variant);
   font-size: 0.9375rem;
 }
 
@@ -13,20 +13,20 @@
   font-weight: 500;
   text-decoration: underline;
   text-underline-offset: 3px;
-  text-decoration-color: var(--color-primary-300, #8ac5ff);
+  text-decoration-color: color-mix(in srgb, var(--md-primary) 50%, transparent);
 }
 
 .faq-content a:hover {
-  text-decoration-color: var(--color-primary-800, #003ca0);
+  text-decoration-color: var(--md-on-primary-container);
 }
 
 .faq-content code {
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   font-size: 0.8125rem;
   font-weight: 600;
-  color: #0f172a;
-  background-color: #f1f5f9;
-  border: 1px solid #e2e8f0;
+  color: var(--md-on-surface);
+  background-color: var(--md-surface-container-high);
+  border: 1px solid var(--md-outline-variant);
   padding: 0.125rem 0.375rem;
   border-radius: 0.25rem;
   white-space: nowrap;
@@ -39,12 +39,12 @@
 }
 
 .faq-content li::marker {
-  color: var(--color-primary-600, #005eb6);
+  color: var(--md-primary);
 }
 
 .faq-content mark {
-  background-color: var(--color-primary-100, #dbeafe);
-  color: var(--color-primary-900, #003180);
+  background-color: var(--md-primary-container);
+  color: var(--md-on-primary-container);
   padding: 0.125rem 0.375rem;
   border-radius: 0.25rem;
   font-weight: 500;
@@ -55,12 +55,12 @@
   margin-bottom: 0.75rem;
   padding: 0.75rem 1rem;
   border-radius: 0.5rem;
-  background-color: var(--color-primary-50, #eff6ff);
-  border-left: 3px solid var(--color-primary-600, #005eb6);
-  color: var(--color-primary-950, #001e67);
+  background-color: var(--md-primary-container);
+  border-left: 3px solid var(--md-primary);
+  color: var(--md-on-primary-container);
   font-size: 0.875rem;
 }
 
 .faq-content .faq-callout strong {
-  color: var(--color-primary-900, #003180);
+  color: var(--md-on-primary-container);
 }
