@@ -7,3 +7,8 @@ interface ImportMetaEnv {
 interface ImportMeta {
   readonly env: ImportMetaEnv;
 }
+
+interface Window {
+  /** Defined by the inline script in `layouts/Layout.astro`. */
+  applyTheme: (mode: string | null) => void;
+}

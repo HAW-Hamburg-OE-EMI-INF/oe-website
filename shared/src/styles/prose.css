@@ -20,12 +20,7 @@
 .prose-content strong,
 .prose-content b {
   font-weight: 600;
-  color: #0f172a;
-}
-
-:root.dark .prose-content strong,
-:root.dark .prose-content b {
-  color: #f1f5f9;
+  color: light-dark(#0f172a, #f1f5f9);
 }
 
 .prose-content ul,

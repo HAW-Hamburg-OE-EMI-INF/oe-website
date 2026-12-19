@@ -1,9 +1,22 @@
 @import "tailwindcss";
 @source "..";
-@custom-variant dark (&:where(.dark, .dark *));
-@custom-variant theme-system (&:where(html[data-theme-mode="system"], html[data-theme-mode="system"] *));
-@custom-variant theme-light (&:where(html[data-theme-mode="light"], html[data-theme-mode="light"] *));
-@custom-variant theme-dark (&:where(html[data-theme-mode="dark"], html[data-theme-mode="dark"] *));
+/*
+ * Dark mode follows the system unless <html data-theme="light|dark"> overrides it (see
+ * `theme-toggle.ts`). It works without JavaScript and never applies to print.
+ */
+@custom-variant dark {
+  @media not print {
+    &:where([data-theme="dark"], [data-theme="dark"] *) {
+      @slot;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      &:where(:root:not([data-theme="light"]), :root:not([data-theme="light"]) *) {
+        @slot;
+      }
+    }
+  }
+}
 
 @theme {
   --font-sans:
@@ -25,21 +38,27 @@
 }
 
 :root {
-  color-scheme: light;
-  --color-bg-page: #f8fafc;
-  --color-text-main: #1e293b;
-  --color-focus-ring: var(--color-primary-600);
-  --color-link: var(--color-primary-600);
-  --color-link-hover: var(--color-primary-800);
+  /* `light-dark()` picks its value based on `color-scheme` */
+  color-scheme: light dark;
+  --color-bg-page: light-dark(var(--color-slate-50), var(--color-slate-950));
+  --color-text-main: light-dark(var(--color-slate-800), var(--color-slate-200));
+  --color-focus-ring: light-dark(var(--color-primary-600), var(--color-primary-400));
+  --color-link: light-dark(var(--color-primary-600), var(--color-primary-300));
+  --color-link-hover: light-dark(var(--color-primary-800), var(--color-primary-200));
 }
 
-:root.dark {
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
   color-scheme: dark;
-  --color-bg-page: #020617;
-  --color-text-main: #e2e8f0;
-  --color-focus-ring: var(--color-primary-400);
-  --color-link: var(--color-primary-300);
-  --color-link-hover: var(--color-primary-200);
+}
+
+@media print {
+  :root:root {
+    color-scheme: light;
+  }
 }
 
 @layer components {
