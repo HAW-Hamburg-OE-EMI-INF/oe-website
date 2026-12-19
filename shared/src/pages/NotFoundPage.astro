@@ -21,18 +21,20 @@ const { faculty } = Astro.props as Props;
   />
 
   <Card heading="Hier geht es weiter" variant="white">
-    <ul class="list-disc space-y-3 pl-5 text-base leading-relaxed text-slate-700">
+    <ul class="list-disc space-y-3 pl-5 text-base leading-relaxed text-slate-700 dark:text-slate-300">
       <li>
         <Link href="/" variant="inline">
           Startseite
         </Link>
-        <span class="block text-sm text-slate-600">Termine, Treffpunkt und Roadmap der OE</span>
+        <span class="block text-sm text-slate-600 dark:text-slate-400">
+          Termine, Treffpunkt und Roadmap der OE
+        </span>
       </li>
       <li>
         <Link href="/studiengang" variant="inline">
           Studiengänge
         </Link>
-        <span class="block text-sm text-slate-600">
+        <span class="block text-sm text-slate-600 dark:text-slate-400">
           Tutor*innen und Linksammlung je Studiengang
         </span>
       </li>
@@ -40,7 +42,9 @@ const { faculty } = Astro.props as Props;
         <Link href="/faq" variant="inline">
           FAQ
         </Link>
-        <span class="block text-sm text-slate-600">Antworten auf häufige Fragen</span>
+        <span class="block text-sm text-slate-600 dark:text-slate-400">
+          Antworten auf häufige Fragen
+        </span>
       </li>
     </ul>
   </Card>

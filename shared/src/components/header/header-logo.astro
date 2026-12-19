@@ -11,11 +11,11 @@ const { faculty, class: className = "" } = Astro.props as Props;
 ---
 
 <a class:list={["group flex items-center gap-3 rounded-md", className]} href="/">
-  <OeLogo class="h-9 w-9" />
+  <OeLogo class="h-9 w-9 dark:p-0.5" />
   <div class="flex flex-col">
-    <span class="text-base leading-tight font-bold tracking-tight text-slate-900">
+    <span class="text-base leading-tight font-bold tracking-tight text-slate-900 dark:text-slate-100">
       Orientierungseinheit
     </span>
-    <span class="text-xs font-medium text-slate-500"> {faculty.short} </span>
+    <span class="text-xs font-medium text-slate-500 dark:text-slate-400"> {faculty.short} </span>
   </div>
 </a>

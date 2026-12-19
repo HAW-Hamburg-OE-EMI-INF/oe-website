@@ -11,7 +11,7 @@ const { class: className = "" } = Astro.props as Props;
 {/* Referenced as a file instead of inlined, so the browser loads and caches it once. */}
 <img
   alt=""
-  class:list={className}
+  class:list={["dark:rounded-full dark:bg-slate-100/95", className]}
   decoding="async"
   height={oeLogo.height}
   src={oeLogo.src}

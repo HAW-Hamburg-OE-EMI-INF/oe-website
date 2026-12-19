@@ -13,9 +13,8 @@ const { href, external, variant = "unstyled", class: className = "" } = Astro.pr
 const isExternal = external ?? /^https?:\/\//.test(href);
 
 const variantClasses: Record<LinkVariant, string> = {
-  inline:
-    "text-primary-600 hover:text-primary-800 font-medium underline underline-offset-2 transition-colors",
-  subtle: "hover:text-primary-700",
+  inline: "font-medium underline underline-offset-2 transition-colors",
+  subtle: "hover:text-primary-700 dark:hover:text-primary-300",
   unstyled: "",
 };
 

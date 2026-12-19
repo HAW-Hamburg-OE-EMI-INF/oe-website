@@ -1,0 +1,32 @@
+---
+import MoonIcon from "../../assets/icons/moon.svg";
+import SunMoonIcon from "../../assets/icons/sun-moon.svg";
+import SunIcon from "../../assets/icons/sun.svg";
+---
+
+<button
+  aria-label="Farbschema: System (wechseln zu Hell)"
+  class="hidden h-10 w-10 cursor-pointer items-center justify-center rounded-lg text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900 in-data-theme:inline-flex dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-slate-100"
+  id="theme-toggle-btn"
+  title="Farbschema: System – Klicken für Hell"
+  type="button"
+>
+  <SunMoonIcon
+    aria-hidden="true"
+    class="hidden h-5 w-5 in-data-[theme=system]:block"
+    focusable="false"
+  />
+  <SunIcon
+    aria-hidden="true"
+    class="hidden h-5 w-5 in-data-[theme=light]:block"
+    focusable="false"
+  />
+  <MoonIcon
+    aria-hidden="true"
+    class="hidden h-5 w-5 in-data-[theme=dark]:block"
+    focusable="false"
+  />
+</button>
+<span aria-live="polite" class="sr-only" id="theme-status"></span>
+
+<script src="./theme-toggle.ts"></script>

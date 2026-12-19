@@ -11,7 +11,7 @@ const { studiengaenge } = Astro.props as Props;
 
 {studiengaenge.map((item, index) => (
   <>
-    <strong class="text-primary-800 font-bold">
+    <strong class="text-primary-800 dark:text-primary-300 font-bold">
       {item.name} ({item.short})
     </strong>
     {getGermanListSeparator(index, studiengaenge.length)}

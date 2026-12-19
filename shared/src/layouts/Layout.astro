@@ -19,14 +19,54 @@ const { name, faculty, description, noindex = false } = Astro.props;
   <head>
     <meta charset="UTF-8" />
     <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <meta content="light dark" name="color-scheme" />
     <title>{name} - Orientierungseinheit {faculty.short}</title>
     {description && <meta content={description} name="description" />}
     {noindex && <meta content="noindex" name="robots" />}
     <link href="/favicon.ico" rel="icon" type="image/x-icon" />
+    <meta
+      content="#ffffff"
+      data-scheme="light"
+      media="(prefers-color-scheme: light)"
+      name="theme-color"
+    />
+    <meta
+      content="#0f172b"
+      data-scheme="dark"
+      media="(prefers-color-scheme: dark)"
+      name="theme-color"
+    />
+    {/* eslint-disable-next-line astro/no-unsafe-inline-scripts -- Synchronous head script prevents FOUC before first paint. */}
+    <script is:inline>
+      (() => {
+        const root = document.documentElement;
+        const metas = document.querySelectorAll('meta[name="theme-color"]');
+        const colors = {};
+        for (const meta of metas) colors[meta.dataset.scheme] = meta.content;
+
+        // Also used by `theme-toggle.ts`. "system" leaves the decision to CSS.
+        window.applyTheme = (mode) => {
+          root.dataset.theme = mode === "light" || mode === "dark" ? mode : "system";
+          for (const meta of metas) meta.content = colors[mode] ?? colors[meta.dataset.scheme];
+        };
+        const restore = () => {
+          try {
+            window.applyTheme(localStorage.getItem("theme"));
+          } catch {
+            // Storage is blocked: keep the current theme
+          }
+        };
+
+        window.applyTheme("system");
+        restore();
+        // A page restored by Back/Forward may still show an outdated theme
+        window.addEventListener("pageshow", restore);
+      })();
+    </script>
   </head>
-  <body class="selection:bg-primary-200 selection:text-primary-900 flex min-h-screen flex-col bg-slate-50 text-slate-800 antialiased">
+  <body class="selection:bg-primary-200 selection:text-primary-900 dark:selection:bg-primary-800 dark:selection:text-primary-100 flex min-h-screen flex-col antialiased">
     <a
-      class="text-primary-700 sr-only z-50 rounded-md bg-white px-4 py-2 font-semibold shadow-md focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
+      class="text-primary-700 dark:text-primary-300 sr-only z-50 rounded-md bg-white px-4 py-2 font-semibold shadow-md focus:not-sr-only focus:fixed focus:top-3 focus:left-3 dark:bg-slate-900"
       href="#main"
     >
       Zum Inhalt springen

@@ -27,6 +27,11 @@ Monorepo (npm workspaces, Node `>=22.23.4`, ESM) for the HAW Hamburg orientation
 - `types/`: Shared TypeScript interfaces and types (`types.ts`).
 - `util/`: Pure helper utilities (formatting, roadmap helpers, FAQ overview helpers, maintenance mode check).
 
+## Dark Mode
+
+- Every new component needs dark styles: use Tailwind's `dark:` variant, or `light-dark()` in plain CSS. Do not add `.dark` selectors or `prefers-color-scheme` queries.
+- The system setting applies unless `<html data-theme="light|dark">` overrides it. The inline script in `shared/src/layouts/Layout.astro` sets the attribute; `components/header/theme-toggle.ts` changes it.
+
 ## Tooling
 
 - **Astro** (static output) with `@astrojs/sitemap` and **Tailwind CSS v4** (`@tailwindcss/vite`).

@@ -1,5 +1,22 @@
 @import "tailwindcss";
 @source "..";
+/*
+ * Dark mode follows the system unless <html data-theme="light|dark"> overrides it (see
+ * `theme-toggle.ts`). It works without JavaScript and never applies to print.
+ */
+@custom-variant dark {
+  @media not print {
+    &:where([data-theme="dark"], [data-theme="dark"] *) {
+      @slot;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      &:where(:root:not([data-theme="light"]), :root:not([data-theme="light"]) *) {
+        @slot;
+      }
+    }
+  }
+}
 
 @theme {
   --font-sans:
@@ -21,8 +38,27 @@
 }
 
 :root {
-  --color-bg-page: #f8fafc;
-  --color-text-main: #1e293b;
+  /* `light-dark()` picks its value based on `color-scheme` */
+  color-scheme: light dark;
+  --color-bg-page: light-dark(var(--color-slate-50), var(--color-slate-950));
+  --color-text-main: light-dark(var(--color-slate-800), var(--color-slate-200));
+  --color-focus-ring: light-dark(var(--color-primary-600), var(--color-primary-400));
+  --color-link: light-dark(var(--color-primary-600), var(--color-primary-300));
+  --color-link-hover: light-dark(var(--color-primary-800), var(--color-primary-200));
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+@media print {
+  :root:root {
+    color-scheme: light;
+  }
 }
 
 @layer components {
@@ -52,7 +88,7 @@
 
   /* Uniform, clearly visible keyboard focus indicator for all interactive elements */
   :focus-visible {
-    outline: 2px solid var(--color-primary-600);
+    outline: 2px solid var(--color-focus-ring);
     outline-offset: 2px;
   }
 
@@ -79,12 +115,12 @@
   }
 
   a {
-    color: var(--color-primary-600);
+    color: var(--color-link);
     text-decoration: none;
     transition: color 0.15s ease;
   }
 
   a:hover {
-    color: var(--color-primary-800);
+    color: var(--color-link-hover);
   }
 }

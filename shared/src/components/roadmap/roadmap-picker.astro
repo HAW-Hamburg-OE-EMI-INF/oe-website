@@ -23,13 +23,13 @@ const showPicker = entries.length > 1;
 <Card ariaLabel="Roadmap" as="section" variant="white">
   <div class="roadmap-picker">
     {showPicker && (
-      <fieldset class="mb-6 border-b border-slate-100 pb-6">
-        <legend class="text-primary-700 mb-3 text-xs font-semibold tracking-wider uppercase">
+      <fieldset class="mb-6 border-b border-slate-100 pb-6 dark:border-slate-800">
+        <legend class="text-primary-700 dark:text-primary-300 mb-3 text-xs font-semibold tracking-wider uppercase">
           Studiengang auswählen
         </legend>
         <div class="grid grid-cols-1 gap-2 sm:grid-cols-2">
           {entries.map((entry, index) => (
-            <label class="roadmap-picker-option group has-checked:border-primary-600 has-checked:bg-primary-50 hover:border-primary-300 has-focus-visible:outline-primary-600 flex min-w-0 cursor-pointer items-center gap-3 rounded-xl border border-slate-200/80 bg-slate-50 p-2.5 transition-colors duration-200 has-focus-visible:outline-2 has-focus-visible:outline-offset-2">
+            <label class="roadmap-picker-option group has-checked:border-primary-600 has-checked:bg-primary-50 hover:border-primary-300 has-focus-visible:outline-primary-600 dark:has-checked:border-primary-400 dark:has-checked:bg-primary-950/60 dark:hover:border-primary-400 dark:has-focus-visible:outline-primary-400 flex min-w-0 cursor-pointer items-center gap-3 rounded-xl border border-slate-200/80 bg-slate-50 p-2.5 transition-colors duration-200 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 dark:border-slate-800 dark:bg-slate-800/60">
               <input
                 checked={index === 0}
                 class="sr-only"
@@ -37,10 +37,10 @@ const showPicker = entries.length > 1;
                 type="radio"
                 value={entry.id}
               />
-              <span class="bg-primary-50 border-primary-200/80 text-primary-700 group-has-checked:bg-primary-700 group-has-checked:border-primary-700 inline-flex h-9 min-w-12 shrink-0 items-center justify-center rounded-lg border px-2 font-mono text-xs font-bold transition-colors duration-200 group-has-checked:text-white">
+              <span class="bg-primary-50 border-primary-200/80 text-primary-700 group-has-checked:bg-primary-700 group-has-checked:border-primary-700 dark:border-primary-800 dark:bg-primary-950 dark:text-primary-300 dark:group-has-checked:border-primary-600 dark:group-has-checked:bg-primary-600 inline-flex h-9 min-w-12 shrink-0 items-center justify-center rounded-lg border px-2 font-mono text-xs font-bold transition-colors duration-200 group-has-checked:text-white">
                 {entry.short}
               </span>
-              <span class="group-has-checked:text-primary-800 min-w-0 text-sm leading-snug font-semibold wrap-break-word text-slate-800">
+              <span class="group-has-checked:text-primary-800 dark:group-has-checked:text-primary-200 min-w-0 text-sm leading-snug font-semibold wrap-break-word text-slate-800 dark:text-slate-200">
                 {entry.name}
               </span>
             </label>
