@@ -11,6 +11,7 @@ interface Props {
 }
 
 const { backgroundImage, title, subtitle, compact = false, class: className = "" } = Astro.props;
+const titleWords = title.trim().split(/\s+/).filter(Boolean);
 ---
 
 <section
@@ -44,11 +45,16 @@ const { backgroundImage, title, subtitle, compact = false, class: className = ""
     <div class="bg-primary text-on-primary border-on-primary/15 dark:bg-primary-container dark:text-on-primary-container dark:border-on-primary-container/15 w-full rounded-2xl border px-6 py-5 shadow-2xl backdrop-blur-md sm:py-6">
       <h1
         class:list={[
-          "text-on-primary dark:text-on-primary-container text-3xl font-black tracking-tight sm:text-4xl md:text-5xl",
+          "text-on-primary dark:text-on-primary-container text-3xl font-black tracking-tight wrap-break-word hyphens-auto sm:text-4xl md:text-5xl",
           { "mb-3": subtitle || Astro.slots.has("default") },
         ]}
       >
-        {title}
+        {titleWords.map((word, index) => (
+          <>
+            {index > 0 && " "}
+            <span class="inline-block max-w-full">{word}</span>
+          </>
+        ))}
       </h1>
 
       {subtitle && (
