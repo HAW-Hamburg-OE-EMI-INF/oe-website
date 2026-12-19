@@ -1,19 +1,28 @@
 ---
+import oeLogoSimple from "../../assets/logo/logo-oe-simple.svg";
 import oeLogo from "../../assets/logo/logo-oe.svg";
 
+export type Variant = "standard" | "simple";
+
 interface Props {
+  variant: Variant;
   class?: string;
 }
 
-const { class: className = "" } = Astro.props as Props;
+const { variant, class: className = "" } = Astro.props as Props;
+
+const logoVariants: Record<Variant, ImageMetadata> = {
+  standard: oeLogo,
+  simple: oeLogoSimple,
+};
 ---
 
 {/* Referenced as a file instead of inlined, so the browser loads and caches it once. */}
 <img
   alt=""
-  class:list={["dark:bg-inverse-surface dark:rounded-full dark:p-0.5", className]}
+  class:list={className}
   decoding="async"
-  height={oeLogo.height}
-  src={oeLogo.src}
-  width={oeLogo.width}
+  height={logoVariants[variant].height}
+  src={logoVariants[variant].src}
+  width={logoVariants[variant].width}
 />
