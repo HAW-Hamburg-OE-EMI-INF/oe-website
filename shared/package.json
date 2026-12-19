@@ -18,6 +18,9 @@
   "scripts": {
     "typecheck": "tsc --noEmit"
   },
+  "dependencies": {
+    "@material/material-color-utilities": "^0.4.0"
+  },
   "devDependencies": {
     "astro": "^7.4.7",
     "tailwindcss": "^4.3.4"
