@@ -11,7 +11,7 @@ Monorepo (npm workspaces, Node `>=22.23.4`, ESM) for the HAW Hamburg orientation
 └── inf/      # @oe/inf    — Static website for INF (Informatik und Digitale Gesellschaft)
 ```
 
-- `emi/` and `inf/` are thin site wrappers around `@oe/shared`. Each contains only its Astro config, `public/` static files, route entrypoints in `src/pages/`, and faculty-specific primary theme colors in `src/styles/global.css`.
+- `emi/` and `inf/` are thin site wrappers around `@oe/shared`. Each contains only its Astro config, `public/` static files, route entrypoints in `src/pages/`, and `src/styles/global.css` importing `@oe/shared/styles/global.css`. Colors are generated exclusively as Material Design 3 tokens via `@material/material-color-utilities` (`shared/src/util/m3-theme.util.ts`, inlined in `shared/src/layouts/Layout.astro`) with automatic light/dark mode support (`prefers-color-scheme: dark`).
 - Put reusable UI, page templates, layouts, content data, styles, types, and utilities in `shared/src/` rather than duplicating them across `emi/` and `inf/`.
 - When adding or modifying routes or page props, update both `emi/src/pages/` and `inf/src/pages/` unless the change is explicitly faculty-specific.
 - Import shared modules via the `@oe/shared/*` package exports (mapped in `shared/package.json`, workspace `tsconfig.json`, and `shared/src/vite-shared.ts`).
