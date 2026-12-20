@@ -4,9 +4,7 @@ import { fileURLToPath } from "node:url";
 
 const sharedSrcDir = fs.realpathSync(path.dirname(fileURLToPath(import.meta.url)));
 
-// Bundle `@material/material-color-utilities` via Vite so its extensionless
-// relative ESM imports resolve cleanly in SSR/build (upstream issue #195).
-const ssrNoExternalPackages = ["@oe/shared", "@material/material-color-utilities"];
+const ssrNoExternalPackages = ["@oe/shared"];
 
 /**
  * Watches the real `@oe/shared/src` directory in Vite's dev server so edits to

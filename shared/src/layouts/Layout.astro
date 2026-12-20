@@ -2,7 +2,6 @@
 import Footer from "../components/footer/footer.astro";
 import Header from "../components/header/header.astro";
 import type { FacultyEntry } from "../types/types";
-import { generateM3ThemeCss } from "../util/m3-theme.util";
 
 interface Props {
   name: string;
@@ -13,7 +12,6 @@ interface Props {
 }
 
 const { name, faculty, description, noindex = false } = Astro.props;
-const m3ThemeCss = generateM3ThemeCss();
 ---
 
 <!doctype html>
@@ -25,9 +23,6 @@ const m3ThemeCss = generateM3ThemeCss();
     {description && <meta content={description} name="description" />}
     {noindex && <meta content="noindex" name="robots" />}
     <link href="/favicon.ico" rel="icon" type="image/x-icon" />
-    {/* Build-time Material Design 3 CSS variables generated from the static seed color; no user input. */}
-    {/* eslint-disable-next-line astro/no-set-html-directive -- see comment above */}
-    <style is:inline set:html={m3ThemeCss}></style>
   </head>
   <body class="selection:bg-primary-container selection:text-on-primary-container bg-surface text-on-surface flex min-h-screen flex-col antialiased">
     <a
