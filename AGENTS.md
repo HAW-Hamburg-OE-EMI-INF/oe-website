@@ -11,7 +11,7 @@ Monorepo (npm workspaces, Node `>=22.23.4`, ESM) for the HAW Hamburg orientation
 └── inf/      # @oe/inf    — Static website for INF (Informatik und Digitale Gesellschaft)
 ```
 
-- `emi/` and `inf/` are thin site wrappers around `@oe/shared`. Each contains only its Astro config, `public/` static files, route entrypoints in `src/pages/`, and `src/styles/global.css` importing `@oe/shared/styles/global.css`. Colors are generated exclusively as Material Design 3 tokens via `@material/material-color-utilities` (`shared/src/util/m3-theme.util.ts`, inlined in `shared/src/layouts/Layout.astro`) with automatic light/dark mode support (`prefers-color-scheme: dark`).
+- `emi/` and `inf/` are thin site wrappers around `@oe/shared`. Each contains only its Astro config, `public/` static files, and route entrypoints in `src/pages/`. Global styles (`shared/src/styles/global.css`) are imported centrally in `shared/src/layouts/Layout.astro`. Colors are generated exclusively as Material Design 3 `--md-sys-color-*` tokens via `@material/material-color-utilities` in the Tailwind CSS v4 plugin `shared/src/styles/m3-theme.plugin.ts` (loaded via `@plugin` in `global.css`) using CSS `light-dark()` with automatic light/dark mode support (`prefers-color-scheme: dark`).
 - Put reusable UI, page templates, layouts, content data, styles, types, and utilities in `shared/src/` rather than duplicating them across `emi/` and `inf/`.
 - When adding or modifying routes or page props, update both `emi/src/pages/` and `inf/src/pages/` unless the change is explicitly faculty-specific.
 - Import shared modules via the `@oe/shared/*` package exports (mapped in `shared/package.json`, workspace `tsconfig.json`, and `shared/src/vite-shared.ts`).
@@ -23,7 +23,7 @@ Monorepo (npm workspaces, Node `>=22.23.4`, ESM) for the HAW Hamburg orientation
 - `data/`: Static domain data and content (faculties, study programs, roadmap, FAQ content, links, general info, tutor names). See [`shared/src/data/README.md`](./shared/src/data/README.md) for the content editing guide (`EDIT AREA` markers, `StudiengangId` vs. `StudiengangPageId`, and per-file documentation) — keep it in sync when changing data structures or files.
 - `layouts/`: Base page layout (`Layout.astro`).
 - `pages/`: Shared full-page Astro templates (`HomePage`, `FaqPage`, `StudiengaengePage`, `StudiengangDetailPage`, `ImpressumPage`, `DatenschutzPage`, `NotFoundPage`) invoked by the thin route files in `emi/` and `inf/`.
-- `styles/`: Shared Tailwind CSS v4 base stylesheet (`global.css`) and section-specific stylesheets (`faq.css`, `legal.css`, `prose.css`).
+- `styles/`: Shared Tailwind CSS v4 base stylesheet (`global.css`), Material Design 3 Tailwind plugin (`m3-theme.plugin.ts`), and section-specific stylesheets (`faq.css`, `legal.css`, `prose.css`).
 - `types/`: Shared TypeScript interfaces and types (`types.ts`).
 - `util/`: Pure helper utilities (formatting, roadmap helpers, FAQ overview helpers, maintenance mode check).
 
