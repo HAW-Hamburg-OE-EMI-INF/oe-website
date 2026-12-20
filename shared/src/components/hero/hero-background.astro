@@ -1,0 +1,111 @@
+---
+import type { ImageMetadata } from "astro";
+import { getImage } from "astro:assets";
+
+interface Props {
+  image: ImageMetadata;
+}
+
+const { image } = Astro.props;
+
+/**
+ * Viewport-specific art-direction crops matched to the Hero container's rendered geometry
+ * (`min-h-105` = 420px below `md`, `md:min-h-120` = 480px at `md+`):
+ * - Wide desktop (`>= 80rem` / 1280px): 16:5 panoramic banner (removes unseen top/bottom)
+ * - Tablet / laptop (`40rem`–`80rem` / 640px–1279px): 2:1 banner
+ * - Mobile (`< 40rem` / < 640px): 5:4 crop (removes unseen left/right)
+ */
+const cropSpecs = [
+  { media: "(min-width: 80rem)", aspectRatio: 16 / 5, widths: [1536, 1920] },
+  { media: "(min-width: 40rem)", aspectRatio: 2 / 1, widths: [960, 1280] },
+  { media: undefined, aspectRatio: 5 / 4, widths: [540, 800] },
+];
+
+/**
+ * Rendered heavily dimmed (`opacity-35 brightness-75`) beneath a tinted overlay,
+ * so tuned AVIF/WebP quality preserves perceived detail at a fraction of the byte size.
+ */
+const formatConfigs = [
+  { format: "avif", mimeType: "image/avif", quality: 45 },
+  { format: "webp", mimeType: "image/webp", quality: 60 },
+] as const;
+
+const resolvedCrops = await Promise.all(
+  cropSpecs.map(async ({ media, aspectRatio, widths: targetWidths }) => {
+    const maxWidth = Math.min(image.width, Math.round(image.height * aspectRatio));
+    const widths = Array.from(new Set(targetWidths.map((w) => Math.min(w, maxWidth)))).sort(
+      (a, b) => a - b,
+    );
+    const width = widths.at(-1) ?? maxWidth;
+    const height = Math.round(width / aspectRatio);
+
+    const formats = await Promise.all(
+      formatConfigs.map(async ({ format, mimeType, quality }) => {
+        const result = await getImage({
+          src: image,
+          width,
+          height,
+          widths,
+          fit: "cover",
+          position: "center",
+          format,
+          quality,
+        });
+        return {
+          mimeType,
+          src: result.src,
+          srcset: result.srcSet.attribute || result.src,
+        };
+      }),
+    );
+
+    return { media, width, height, formats };
+  }),
+);
+
+// Desktop & tablet `<source>` entries (AVIF before WebP for each breakpoint),
+// plus mobile AVIF `<source>`; mobile WebP serves as the `<img>` fallback.
+const pictureSources = resolvedCrops.flatMap(({ media, width, height, formats }) =>
+  (media ? formats : formats.slice(0, 1)).map(({ mimeType, srcset }) => ({
+    media,
+    type: mimeType,
+    srcset,
+    width,
+    height,
+  })),
+);
+
+const mobileCrop = resolvedCrops.at(-1);
+const fallbackImage = mobileCrop?.formats.at(-1);
+---
+
+<div aria-hidden="true" class="pointer-events-none absolute inset-0 z-0">
+  {mobileCrop && fallbackImage && (
+    <picture class="block h-full w-full">
+      {pictureSources.map((source) => (
+        <source
+          height={source.height}
+          media={source.media}
+          sizes="100vw"
+          srcset={source.srcset}
+          type={source.type}
+          width={source.width}
+        />
+      ))}
+      <img
+        alt=""
+        class="h-full w-full object-cover object-center opacity-35 brightness-75"
+        data-image-component={import.meta.env.DEV ? "true" : undefined}
+        decoding="async"
+        fetchpriority="high"
+        height={mobileCrop.height}
+        loading="eager"
+        sizes="100vw"
+        src={fallbackImage.src}
+        srcset={fallbackImage.srcset}
+        width={mobileCrop.width}
+      />
+    </picture>
+  )}
+  <div class="bg-on-primary-fixed/40 absolute inset-0" />
+</div>

@@ -1,6 +1,7 @@
 ---
 import type { ImageMetadata } from "astro";
-import { Image } from "astro:assets";
+
+import HeroBackground from "./hero-background.astro";
 
 interface Props {
   backgroundImage?: ImageMetadata;
@@ -24,17 +25,7 @@ const titleWords = title.trim().split(/\s+/).filter(Boolean);
     className,
   ]}
 >
-  {backgroundImage && (
-    <div class="absolute inset-0 z-0">
-      <Image
-        alt=""
-        class="h-full w-full scale-105 object-cover opacity-35 brightness-75 filter"
-        loading="eager"
-        src={backgroundImage}
-      />
-      <div class="bg-on-primary-fixed/40 absolute inset-0" />
-    </div>
-  )}
+  {backgroundImage && <HeroBackground image={backgroundImage} />}
 
   <div
     class:list={[
